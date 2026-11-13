@@ -13,7 +13,7 @@ return new class extends Migration
   {
     Schema::create('transactions', function (Blueprint $table) {
       $table->id();
-      $table->foreignId('user_id')->constrained('users')->restrictOnDelete();
+      $table->foreignId('customer_id')->constrained('users')->restrictOnDelete();
       $table->foreignId('cashier_id')->constrained('users')->restrictOnDelete();
       $table->timestamp('transaction_date');
       $table->integer('table_number')->nullable();
