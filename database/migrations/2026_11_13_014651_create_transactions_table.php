@@ -22,7 +22,7 @@ return new class extends Migration
       $table->decimal('tax', 14, 2)->default(0);
       $table->decimal('total', 14, 2);
       $table->enum('payment_method', ['Tunai', 'Qris'])->nullable();
-      $table->enum('status', ['Aktif', 'Nonaktif'])->nullable();
+      $table->enum('status', ['Baru', 'Diproses', 'Selesai'])->nullable();
       $table->timestamps();
     });
   }
