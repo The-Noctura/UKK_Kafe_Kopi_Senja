@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Menu extends Model
 {
@@ -19,5 +20,10 @@ class Menu extends Model
   public function recipe(): BelongsTo
   {
     return $this->belongsTo(Recipe::class);
+  }
+
+  public function transactionDetails(): HasMany
+  {
+    return $this->hasMany(TransactionDetail::class);
   }
 }

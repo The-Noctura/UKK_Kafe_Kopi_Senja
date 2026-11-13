@@ -16,4 +16,9 @@ class Recipe extends Model
   {
     return $this->hasMany(RecipeDetail::class);
   }
+
+  public function menu(): HasMany
+  {
+    return $this->hasMany(Menu::class);
+  }
 }

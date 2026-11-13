@@ -19,4 +19,9 @@ class TransactionDetail extends Model
   {
     return $this->belongsTo(Transaction::class);
   }
+
+  public function menu(): BelongsTo
+  {
+    return $this->belongsTo(Menu::class);
+  }
 }
