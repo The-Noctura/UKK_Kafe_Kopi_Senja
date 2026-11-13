@@ -14,10 +14,10 @@ return new class extends Migration
     Schema::create('transaction_details', function (Blueprint $table) {
       $table->id();
       $table->foreignId('transaction_id')->constrained()->restrictOnDelete();
-      $table->foreignId('ingredient_id')->constrained()->restrictOnDelete();
-      $table->string('ingredient_name');
+      $table->foreignId('menu_id')->constrained()->restrictOnDelete();
+      $table->string('menu_name');
       $table->decimal('quantity', 12, 3);
-      $table->decimal('unit_price', 14, 2);
+      $table->decimal('price', 14, 2);
       $table->decimal('subtotal', 14, 2);
       $table->timestamps();
     });
