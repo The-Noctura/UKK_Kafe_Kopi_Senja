@@ -13,11 +13,13 @@ return new class extends Migration
   {
     Schema::create('transactions', function (Blueprint $table) {
       $table->id();
+      $table->foreignId('user_id')->constrained('users')->restrictOnDelete();
+      $table->foreignId('cashier_id')->constrained('users')->restrictOnDelete();
       $table->timestamp('transaction_date');
       $table->integer('table_number')->nullable();
       $table->decimal('subtotal', 14, 2);
-      $table->decimal('service_charge', 14, 2);
-      $table->decimal('tax', 14, 2);
+      $table->decimal('service_charge', 14, 2)->default(0);
+      $table->decimal('tax', 14, 2)->default(0);
       $table->decimal('total', 14, 2);
       $table->enum('payment_method', ['Tunai', 'Qris'])->nullable();
       $table->enum('status', ['Aktif', 'Nonaktif'])->nullable();

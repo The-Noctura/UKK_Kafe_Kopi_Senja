@@ -16,7 +16,7 @@ return new class extends Migration
       $table->string('ingredient_name', 100)->unique();
       $table->decimal('stock', 12, 3)->default(0);
       $table->decimal('min_stock', 12, 3)->default(0);
-      $table->foreignId('unit_id')->constrained()->restrictOnDelete();
+      $table->enum('unit', ['g', 'ml', 'pcs']);
       $table->decimal('current_price', 14, 2);
       $table->timestamp('price_updated_at')->nullable();
       $table->timestamps();
