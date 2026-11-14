@@ -40,7 +40,8 @@
                         autocomplete="username" required autofocus
                         class="form-control form-control-lg border-2 border-dark rounded-3 @error('username')
                       is invalid
-                    @enderror">
+                    @enderror"
+                        value="{{ old('username') }}">
                     @error('username')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
