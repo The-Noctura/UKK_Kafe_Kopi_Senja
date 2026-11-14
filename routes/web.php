@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\Route;
 Route::redirect('/', '/login');
 
 Route::post('/logout', [AuthController::class, 'destroy'])->middleware('auth')->name('logout');
+Route::post('/ganti_password', [AuthController::class, 'gantiPasswordSendiri'])->middleware(['auth', 'throttle:6,1'])->name('gantipassword.update');
+
 
 Route::middleware('guest')->group(function () {
   Route::get('/login', [AuthController::class, 'create'])->name('login');

@@ -1,7 +1,7 @@
 <div class="modal fade" id="modalGantiPassword">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border border-2 border-dark rounded-4">
-            <form action="#" method="POST">
+            <form action="{{ route('gantipassword.update') }}" method="POST">
                 @csrf
                 <div class="modal-header border-0 pb-0 px-4 pt-4">
                     <div>
