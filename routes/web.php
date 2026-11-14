@@ -1,13 +1,13 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\IngredientController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login');
 
 Route::post('/logout', [AuthController::class, 'destroy'])->middleware('auth')->name('logout');
 Route::post('/ganti_password', [AuthController::class, 'gantiPasswordSendiri'])->middleware(['auth', 'throttle:6,1'])->name('gantipassword.update');
-
 
 Route::middleware('guest')->group(function () {
   Route::get('/login', [AuthController::class, 'create'])->name('login');
@@ -16,6 +16,7 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware(['auth', 'role:manajer'])->prefix('manajer')->group(function () {
   Route::get('/dashboard', fn() => view('manajer.dashboard'))->name('manajer.dashboard');
+  Route::get('/bahan', [IngredientController::class, 'index'])->name('manajer.ingredient');
 });
 
 Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->group(function () {
