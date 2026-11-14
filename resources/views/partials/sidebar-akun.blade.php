@@ -2,7 +2,8 @@
     <div class="font-monospace text-uppercase text-secondary small mb-2">Akun &amp; keamanan</div>
 
     <nav class="nav-flex-column gap-1">
-        <a href="#" class="nav-link text-dark"><i class="bi bi-key me-2"></i>Ganti Password</a>
+        <a href="#" class="nav-link text-dark" data-bs-toggle="modal" data-bs-target="#modalGantiPassword"><i
+                class="bi bi-key me-2"></i>Ganti Password</a>
     </nav>
     <form action="{{ route('logout') }}" method="POST">
         @csrf

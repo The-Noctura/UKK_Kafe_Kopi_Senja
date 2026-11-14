@@ -35,5 +35,5 @@
     </div>
 
 
-
+    @include('partials.modal-ganti-password')
 @endsection

@@ -53,9 +53,8 @@
                         <input type="password" id="password" name="password"
                             class="form-control form-control-lg border-2 border-dark rounded-3 pe-5"
                             placeholder="Masukkan kata sandi Anda" autocomplete="current-password" required>
-                        <button type="button" id="togglePassword"
-                            class="btn border-0 position-absolute top-50 end-0 translate-middle-y me-1"
-                            aria-label="Tampilkan password">
+                        <button type="button" data-toggle-password="password"
+                            class="btn border-0 position-absolute top-50 end-0 translate-middle-y me-1">
                             <i class="bi bi-eye"></i>
                     </div>
                 </div>

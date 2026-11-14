@@ -1,13 +1,12 @@
-const input = document.getElementById("password");
-const button = document.getElementById("togglePassword");
+document.addEventListener("click", (e) => {
+    const button = e.target.closest("[data-toggle-password");
+    if (!button) return;
 
-if (button && input) {
-    button.addEventListener("click", function () {
-        const icon = button.querySelector("i");
-        const show = input.type === "password";
+    const input = document.getElementById(button.dataset.togglePassword);
+    const icon = button.querySelector("i");
+    const show = input.type === "password";
 
-        input.type = show ? "text" : "password";
-        icon.classList.toggle("bi-eye", !show);
-        icon.classList.toggle("bi-eye-slash", show);
-    });
-}
+    input.type = show ? "text" : "password";
+    icon.classList.toggle("bi-eye", !show);
+    icon.classList.toggle("bi-eye-slash", show);
+});
