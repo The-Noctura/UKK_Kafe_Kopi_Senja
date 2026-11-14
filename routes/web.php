@@ -1,7 +1,21 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::redirect('/', '/login');
+
+Route::post('/logout', [AuthController::class, 'destroy'])->middleware('auth')->name('logout');
+
+Route::middleware('guest')->group(function () {
+  Route::get('/login', [AuthController::class, 'create'])->name('login');
+  Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+});
+
+Route::middleware(['auth', 'role:manajer'])->prefix('manajer')->group(function () {
+  Route::get('/dashboard', fn() => view('manajer.dashboard'))->name('manajer.dashboard');
+});
+
+Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->group(function () {
+  Route::get('/dashboard', fn() => view('kasir.dashboard'))->name('kasir.dashboard');
 });

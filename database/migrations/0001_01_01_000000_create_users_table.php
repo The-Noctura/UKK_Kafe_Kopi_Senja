@@ -16,7 +16,7 @@ return new class extends Migration
       $table->string('username')->unique()->nullable();
       $table->string('nomor_telepon')->unique()->nullable();
       $table->string('password');
-      $table->enum('role', ['Manajer', 'Kasir', 'Pelanggan']);
+      $table->enum('role', ['manajer', 'kasir', 'pelanggan']);
       $table->timestamps();
     });
 
