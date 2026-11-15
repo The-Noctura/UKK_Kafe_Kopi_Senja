@@ -110,12 +110,12 @@
 
                         {{-- stok saat ini --}}
                         <td class="text-end font-monospace fw-bold {{ $menipis ? 'text-warning-emphasis' : '' }}">
-                            {{ number_format($ingredient->stock, 0, ',', '.') }} {{ $ingredient->unit }}
+                            {{ (float) $ingredient->qty }} {{ $ingredient->unit }}
                         </td>
 
                         {{-- stock_minimum --}}
                         <td class="text-end font-monospaace text-secondary">
-                            {{ number_format($ingredient->min_stock, 0, ',', '.') }} {{ $ingredient->unit }}
+                            {{ $ingredient->minQty }} {{ $ingredient->unit }}
                         </td>
 
                         {{-- harga per satuan --}}
