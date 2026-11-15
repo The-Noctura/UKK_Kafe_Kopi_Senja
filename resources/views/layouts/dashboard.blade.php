@@ -36,4 +36,5 @@
 
 
     @include('partials.modal-ganti-password')
+    @include('partials.toast')
 @endsection

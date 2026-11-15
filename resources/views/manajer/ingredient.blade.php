@@ -16,9 +16,10 @@
                 </button>
             </form>
 
-            <a href="#" class="btn btn-dark rounded-3 font-monospace text-uppercase small">
+            <button type="button" class="btn btn-dark rounded-3 font-monospace text-uppercase small" data-bs-toggle="modal"
+                data-bs-target="#modalTambahBahan">
                 <i class="bi bi-plus-lg me-1"></i>Tambah Bahan
-            </a>
+            </button>
         </div>
     </div>
 
@@ -155,5 +156,103 @@
     {{-- pagination --}}
     <div class="bg-body-secondary border border-top-0 border-dark px-3 py-2 d-flex justify content-end">
         {{ $ingredientPaginate->links('pagination::bootstrap-5') }}
+    </div>
+
+    {{-- modal untuk form tambah bahan --}}
+    <div class="modal fade" id="modalTambahBahan" @if ($errors->tambahBahan->any()) data-auto-show @endif>
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border border-2 border-dark rounded-4">
+                <form action="#" method="POST">
+                    @csrf
+
+                    {{-- body header --}}
+                    <div class="modal-header border-0 pb-0 px-4 pt-4">
+                        <div>
+                            <div class="font-monospace text-uppercase text-secondary small">Data Bahan</div>
+                            <h5 class="modal-title fw-bold">Tambah Bahan</h5>
+                        </div>
+                        {{-- button X --}}
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    {{-- body form --}}
+                    <div class="modal-body px-4">
+                        <hr class="border-dark opacity-100 mt-0 mb-4">
+
+                        {{-- Nama bahan --}}
+                        <div class="mb-3">
+                            <label for="nama" class="form-label font-monospace fw-semibold small">Nama Bahan</label>
+                            <input type="text" id="nama" name="ingredient_name"
+                                value="{{ old('ingredient_name') }}"
+                                class="form-control form-control-lg border-2 border-dark rounded-3 @error('ingredient_name', 'tambahBahan')
+                                  is-invalid
+                                @enderror"
+                                placeholder="Contoh : Fresh Milk Pasteurasi" required>
+                            @error('ingredient_name', 'tambahBahan')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        {{-- Satuan --}}
+                        <div class="mb-3">
+                            <label for="unit" class="form-label font-monospace fw-semibold small">Satuan</label>
+                            <select name="unit" id="unit"
+                                class="form-select form-select lg border-2 border-dark rounded-3 @error('unit', 'tambahBhn')
+                                  is-invalid
+                                @enderror"
+                                required>
+                                <option value="" disabled {{ old('unit') ? '' : 'selected' }}>Pilihan</option>
+                                @foreach (['g', 'ml', 'pcs'] as $unit)
+                                    <option value="{{ $unit }}" {{ old('unit') === $unit ? 'selected' : '' }}>
+                                        {{ $unit }}</option>
+                                @endforeach
+                            </select>
+                            @error('unit', 'tambahBahan')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        {{-- stok minimum --}}
+                        <div class="mb-3">
+                            <label for="stok_min" class="form-label font-monospace fw-semibold small">Stok Minimum</label>
+                            <input type="number" id="stok_min" name="stok_min" value="{{ old('stok_min') }}"
+                                min="0" step="0.01"
+                                class="form-control form-control-lg border-2 border-dark rounded-3 @error('stok_min', 'tambahBahan') is-invalid @enderror"
+                                placeholder="Contoh: 1000" required>
+                            @error('stok_min', 'tambahBahan')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        {{-- harga : opsional --}}
+                        <div class="mb-3">
+                            <label for="current_price" class="form-label font-monospace fw-semibold small">
+                                Harga per satuan <span class="fw-normal text-secondary">(opsional)</span>
+                            </label>
+                            <div class="input-group input-group-lg">
+                                <span
+                                    class="input-group-text border-2 border-dark rounded-start-3 font-monospace">Rp</span>
+                                <input type="number" id="current_price" name="current_price"
+                                    value="{{ old('harga') }}" min="0" step="0.01"
+                                    class="form-control border-2 border-dark rounded-end-3 @error('current_price', 'tambahBahan') is-invalid @enderror"
+                                    placeholder="Contoh: 22">
+                            </div>
+                            @error('current_price', 'tambahBahan')
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="form-text">Stok awal tidak di isi di sini. Catat dari halaman stok</div>
+                    </div>
+
+                    {{-- body footer --}}
+                    <div class="modal-footer border-0 px-4 pb-4">
+                        <button type="button" class="btn btn-outline-dark border-2 rounded-3"
+                            data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-dark rounded-3 fw-semibold">Simpan Bahan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
 @endsection

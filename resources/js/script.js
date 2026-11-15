@@ -10,3 +10,13 @@ document.addEventListener("click", (e) => {
     icon.classList.toggle("bi-eye", !show);
     icon.classList.toggle("bi-eye-slash", show);
 });
+
+// tampilkan toast yang ada di halaman
+document.querySelectorAll(".toast").forEach((el) => {
+    new bootstrap.Toast(el).show();
+});
+
+// buka otomatis modal yang diberi attribut data-auto-show
+document.querySelectorAll(".modal[data-auto-show]").forEach((el) => {
+    new bootstrap.Modal(el).show();
+});
