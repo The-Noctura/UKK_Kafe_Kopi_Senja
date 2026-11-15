@@ -17,7 +17,7 @@ return new class extends Migration
       $table->decimal('stock', 12, 3)->default(0);
       $table->decimal('min_stock', 12, 3)->default(0);
       $table->enum('unit', ['g', 'ml', 'pcs']);
-      $table->decimal('current_price', 14, 2);
+      $table->decimal('current_price', 14, 2)->nullable();
       $table->timestamp('price_updated_at')->nullable();
       $table->timestamps();
     });

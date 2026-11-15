@@ -162,7 +162,7 @@
     <div class="modal fade" id="modalTambahBahan" @if ($errors->tambahBahan->any()) data-auto-show @endif>
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border border-2 border-dark rounded-4">
-                <form action="#" method="POST">
+                <form action="{{ route('manajer.ingredient.store') }}" method="POST">
                     @csrf
 
                     {{-- body header --}}
@@ -197,7 +197,7 @@
                         <div class="mb-3">
                             <label for="unit" class="form-label font-monospace fw-semibold small">Satuan</label>
                             <select name="unit" id="unit"
-                                class="form-select form-select lg border-2 border-dark rounded-3 @error('unit', 'tambahBhn')
+                                class="form-select form-select lg border-2 border-dark rounded-3 @error('unit', 'tambahBahan')
                                   is-invalid
                                 @enderror"
                                 required>
@@ -214,12 +214,12 @@
 
                         {{-- stok minimum --}}
                         <div class="mb-3">
-                            <label for="stok_min" class="form-label font-monospace fw-semibold small">Stok Minimum</label>
-                            <input type="number" id="stok_min" name="stok_min" value="{{ old('stok_min') }}"
+                            <label for="min_stock" class="form-label font-monospace fw-semibold small">Stok Minimum</label>
+                            <input type="number" id="min_stock" name="min_stock" value="{{ old('min_stock') }}"
                                 min="0" step="0.01"
-                                class="form-control form-control-lg border-2 border-dark rounded-3 @error('stok_min', 'tambahBahan') is-invalid @enderror"
+                                class="form-control form-control-lg border-2 border-dark rounded-3 @error('min_stock', 'tambahBahan') is-invalid @enderror"
                                 placeholder="Contoh: 1000" required>
-                            @error('stok_min', 'tambahBahan')
+                            @error('min_stock', 'tambahBahan')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>

@@ -17,6 +17,7 @@ Route::middleware('guest')->group(function () {
 Route::middleware(['auth', 'role:manajer'])->prefix('manajer')->group(function () {
   Route::get('/dashboard', fn() => view('manajer.dashboard'))->name('manajer.dashboard');
   Route::get('/bahan', [IngredientController::class, 'index'])->name('manajer.ingredient');
+  Route::post('/bahan', [IngredientController::class, 'store'])->name('manajer.ingredient.store');
 });
 
 Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->group(function () {
