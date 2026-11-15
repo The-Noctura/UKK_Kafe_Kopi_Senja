@@ -8,7 +8,7 @@ export default defineConfig({
             input: [
                 "resources/scss/app.scss",
                 "resources/js/app.js",
-                "resource/js/script.js",
+                "resources/js/script.js",
             ],
             refresh: true,
             fonts: [

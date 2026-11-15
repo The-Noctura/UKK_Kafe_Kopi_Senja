@@ -10,7 +10,7 @@
     <a href="#" class="nav-link text-dark"><i class="bi bi-cup-hot me-2"></i>Menu</a>
     <a href="#" class="nav-link text-dark"><i class="bi bi-eye-slash me-2"></i>Menu Nonaktif</a>
     <a href="{{ route('manajer.ingredient') }}"
-        class="nav-link text-dark {{ request()->routeIs('manajer.ingredient' ? 'bg-dark text-white' : 'text-dark') }}"><i
+        class="nav-link rounded-3 {{ request()->routeIs('manajer.ingredient') ? 'bg-dark text-white' : 'text-dark' }}"><i
             class="bi bi-box-seam me-2"></i>Bahan</a>
     <a href="#" class="nav-link text-dark"><i class="bi bi-dash-circle me-2"></i>Bahan Nonaktif</a>
     <a href="#" class="nav-link text-dark"><i class="bi bi-book me-2"></i>Resep</a>
