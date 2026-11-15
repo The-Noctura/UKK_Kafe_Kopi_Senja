@@ -135,8 +135,14 @@
                             <div class="d-flex justify-content-center gap-2">
 
                                 {{-- edit sebagai link --}}
-                                <a href="#"
-                                    class="btn btn-sm btn-outline-dark rounded-3 font-monospace text-uppercase">Edit</a>
+                                <button type="button"
+                                    class="btn btn-sm btn-outline-dark rounded-3 font-monospace text-uppercase"
+                                    data-bs-toggle="modal" data-bs-target="#modalEditBahan"
+                                    data-action="{{ route('manajer.ingredient.update', $ingredient) }}"
+                                    data-id="{{ $ingredient->id }}"
+                                    data-ingredient_name="{{ $ingredient->ingredient_name }}"
+                                    data-unit="{{ $ingredient->unit }}" data-min_stock="{{ $ingredient->min_stock }}"
+                                    data-current_price="{{ $ingredient->current_price }}">Edit</button>
 
                                 {{-- nonaktif menggunakan form karena mengubah data --}}
                                 <form action="#" method="post">
@@ -183,7 +189,7 @@
                         <div class="mb-3">
                             <label for="nama" class="form-label font-monospace fw-semibold small">Nama Bahan</label>
                             <input type="text" id="nama" name="ingredient_name"
-                                value="{{ old('ingredient_name') }}"
+                                value="{{ $errors->tambahBahan->any() ? old('ingredient_name') : '' }}"
                                 class="form-control form-control-lg border-2 border-dark rounded-3 @error('ingredient_name', 'tambahBahan')
                                   is-invalid
                                 @enderror"
@@ -201,9 +207,11 @@
                                   is-invalid
                                 @enderror"
                                 required>
-                                <option value="" disabled {{ old('unit') ? '' : 'selected' }}>Pilihan</option>
+                                <option value="" disabled
+                                    {{ $errors->tambahBahan->any() && old('unit') ? '' : 'selected' }}>Pilihan</option>
                                 @foreach (['g', 'ml', 'pcs'] as $unit)
-                                    <option value="{{ $unit }}" {{ old('unit') === $unit ? 'selected' : '' }}>
+                                    <option value="{{ $unit }}"
+                                        {{ $errors->tambahBahan->any() && old('unit') === $unit ? 'selected' : '' }}>
                                         {{ $unit }}</option>
                                 @endforeach
                             </select>
@@ -214,9 +222,11 @@
 
                         {{-- stok minimum --}}
                         <div class="mb-3">
-                            <label for="min_stock" class="form-label font-monospace fw-semibold small">Stok Minimum</label>
-                            <input type="number" id="min_stock" name="min_stock" value="{{ old('min_stock') }}"
-                                min="0" step="0.01"
+                            <label for="min_stock" class="form-label font-monospace fw-semibold small">Stok
+                                Minimum</label>
+                            <input type="number" id="min_stock" name="min_stock"
+                                value="{{ $errors->tambahBahan->any() ? old('min_stock') : '' }}" min="0"
+                                step="0.01"
                                 class="form-control form-control-lg border-2 border-dark rounded-3 @error('min_stock', 'tambahBahan') is-invalid @enderror"
                                 placeholder="Contoh: 1000" required>
                             @error('min_stock', 'tambahBahan')
@@ -233,7 +243,8 @@
                                 <span
                                     class="input-group-text border-2 border-dark rounded-start-3 font-monospace">Rp</span>
                                 <input type="number" id="current_price" name="current_price"
-                                    value="{{ old('harga') }}" min="0" step="0.01"
+                                    value="{{ $errors->tambahBahan->any() ? old('harga') : '' }}" min="0"
+                                    step="0.01"
                                     class="form-control border-2 border-dark rounded-end-3 @error('current_price', 'tambahBahan') is-invalid @enderror"
                                     placeholder="Contoh: 22">
                             </div>
@@ -243,6 +254,102 @@
                         </div>
 
                         <div class="form-text">Stok awal tidak di isi di sini. Catat dari halaman stok</div>
+                    </div>
+
+                    {{-- body footer --}}
+                    <div class="modal-footer border-0 px-4 pb-4">
+                        <button type="button" class="btn btn-outline-dark border-2 rounded-3"
+                            data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-dark rounded-3 fw-semibold">Simpan Bahan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    {{-- modal untuk form edit bahan --}}
+    @php
+        $editError = $errors->editBahan->any();
+    @endphp
+    <div class="modal fade" id="modalEditBahan" @if ($editError) data-auto-show @endif>
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border border-2 border-dark rounded-4">
+                <form action="{{ old('edit_id') ? route('manajer.ingredient.update', old('edit_id')) : '#' }}"
+                    method="POST">
+                    @csrf
+                    @method('PUT')
+
+                    {{-- menyimpan id bahan yang sedang di edit --}}
+                    <input type="hidden" name="edit_id" value="{{ old('edit_id') }}">
+
+                    {{-- body header --}}
+                    <div class="modal-header border-0 pb-0 px-4 pt-4">
+                        <div>
+                            <div class="font-monospace text-uppercase text-secondary small">Data Bahan</div>
+                            <h5 class="modal-title fw-bold">Edit Bahan</h5>
+                        </div>
+                        {{-- button X --}}
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    {{-- body form --}}
+                    <div class="modal-body px-4">
+                        <hr class="border-dark opacity-100 mt-0 mb-4">
+
+                        {{-- Nama bahan --}}
+                        <div class="mb-3">
+                            <label for="edit_nama" class="form-label font-monospace fw-semibold small">Nama Bahan</label>
+                            <input type="text" id="edit_nama" name="ingredient_name"
+                                value="{{ $editError ? old('ingredient_name') : '' }}"
+                                class="form-control form-control-lg border-2 border-dark rounded-3 @error('ingredient_name', 'editBahan')
+                                  is-invalid
+                                @enderror"
+                                required>
+                            @error('ingredient_name', 'editBahan')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        {{-- Satuan terkunci tapi tetap di tampilkan --}}
+                        <div class="mb-3">
+                            <label for="edit_unit" class="form-label font-monospace fw-semibold small">Satuan</label>
+                            <input type="text" id="edit_unit" name="unit"
+                                value="{{ $editError ? old('unit') : '' }}"
+                                class="form-control border-2 border-dark rounded-3 bg-body-secondary" readonly>
+                            <div class="form-text">Satuan tidak bisa diubah.</div>
+                        </div>
+
+                        {{-- stok minimum --}}
+                        <div class="mb-3">
+                            <label for="edit_min_stock" class="form-label font-monospace fw-semibold small">Stok
+                                Minimum</label>
+                            <input type="number" id="edit_min_stock" name="min_stock"
+                                value="{{ $editError ? old('min_stock') : '' }}" min="0" step="0.01"
+                                class="form-control form-control-lg border-2 border-dark rounded-3 @error('min_stock', 'editBahan') is-invalid @enderror"
+                                required>
+                            @error('min_stock', 'editBahan')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        {{-- harga : opsional --}}
+                        <div class="mb-2">
+                            <label for="edit_current_price" class="form-label font-monospace fw-semibold small">
+                                Harga per satuan <span class="fw-normal text-secondary">(opsional)</span>
+                            </label>
+                            <div class="input-group input-group-lg">
+                                <span
+                                    class="input-group-text border-2 border-dark rounded-start-3 font-monospace">Rp</span>
+                                <input type="number" id="edit_current_price" name="current_price"
+                                    value="{{ $editError ? old('current_price') : '' }}" min="0" step="0.01"
+                                    class="form-control border-2 border-dark rounded-end-3 @error('current_price', 'editBahan') is-invalid @enderror"
+                                    placeholder="Contoh: 22">
+                            </div>
+                            @error('current_price', 'editBahan')
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                            @enderror
+                        </div>
+
                     </div>
 
                     {{-- body footer --}}
