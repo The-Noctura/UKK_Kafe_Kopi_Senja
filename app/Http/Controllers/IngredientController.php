@@ -28,7 +28,7 @@ class IngredientController extends Controller
   {
     // validasi
     $validated = $request->validateWithBag('tambahBahan', [
-      'ingredient_name' => 'required|string|unique:ingredients,ingredient_name|max:100|',
+      'ingredient_name' => 'required|string|unique:ingredients,ingredient_name|max:100',
       'unit' => 'required|in:g,ml,pcs',
       'min_stock' => 'required|numeric|decimal:0,3|min:0',
       'current_price' => 'nullable|numeric|decimal:0,2|min:0'
