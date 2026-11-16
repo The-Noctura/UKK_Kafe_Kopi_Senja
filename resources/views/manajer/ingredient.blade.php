@@ -60,7 +60,7 @@
     </div>
 
     {{-- table bahan --}}
-    <div class="rounded-3 border overflow-hidden">
+    <div class="rounded-4 border overflow-hidden">
         <table class="table table-bordered border-dark align-middle mb-0">
             <thead class="table-dark font-monospace text-uppercase small">
                 <tr>

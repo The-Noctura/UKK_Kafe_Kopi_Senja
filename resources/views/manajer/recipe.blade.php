@@ -45,7 +45,7 @@
             <tbody>
                 @forelse ($recipes as $recipe)
                     @php
-                        $aktif = $recipe->status === 'aktif';
+                        $aktif = $recipe->status === 'Aktif';
                     @endphp
 
                     <tr>
@@ -66,7 +66,7 @@
                         <td class="tex-center">
                             @if ($aktif)
                                 <span
-                                    class="badge rounded-pill bg-success-suble text-success-emphasis border-success font-monospace"><i
+                                    class="badge rounded-pill bg-success-suble text-success-emphasis border border-success font-monospace"><i
                                         class="bi bi-circle-fill small me-1"></i>Aktif</span>
                             @else
                                 <span
