@@ -8,12 +8,12 @@ use App\Models\Recipe;
 
 class RecipeController extends Controller
 {
-    public function index()
-    {
-        $recipes = Recipe::latest()->paginate(10);
+  public function index()
+  {
+    $recipes = Recipe::orderBy('recipe_name')->latest()->paginate(10);
 
-        $totalAktif = Recipe::where('status', '=', 'aktif')->count();
+    $totalAktif = Recipe::where('status', '=', 'aktif')->count();
 
-        return view('manajer.recipe', compact('recipes', 'totalAktif'));
-    }
+    return view('manajer.recipe', compact('recipes', 'totalAktif'));
+  }
 }

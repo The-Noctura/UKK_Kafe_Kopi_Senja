@@ -13,7 +13,7 @@ class IngredientController extends Controller
   public function index()
   {
     // mengambil data untuk table yang dibataasi hanya 10 bahan perhalaman
-    $ingredientPaginate = Ingredient::latest()->paginate(10);
+    $ingredientPaginate = Ingredient::orderBy('ingredient_name')->latest()->paginate(10);
 
     // menghitung total bahan yang aktif dan menipis
     $totalAktif = Ingredient::whereColumn('stock', '>', 'min_stock')->count();
