@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ApiController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\IngredientController;
 use Illuminate\Support\Facades\Route;
@@ -19,6 +20,7 @@ Route::middleware(['auth', 'role:manajer'])->prefix('manajer')->group(function (
   Route::get('/bahan', [IngredientController::class, 'index'])->name('manajer.ingredient');
   Route::post('/bahan', [IngredientController::class, 'store'])->name('manajer.ingredient.store');
   Route::put('/bahan/{ingredient}', [IngredientController::class, 'update'])->name('manajer.ingredient.update');
+  Route::post('/sync', [ApiController::class, 'sync'])->name('manajer.dashboard.sync');
 });
 
 Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->group(function () {

@@ -9,7 +9,7 @@
 
         <div class="d-flex gap-2">
             {{-- tombol sinkronisasi api dalam bentuk form post karena memicu aksi bukan sekedar pindah halaman --}}
-            <form action="#" method="POST">
+            <form action="{{ route('manajer.dashboard.sync') }}" method="POST">
                 @csrf
                 <button type="submit" class="btn btn-outline-dark border-2 rounded-3">
                     <i class="bi bi-arrow-repeat"></i>
@@ -24,6 +24,7 @@
     </div>
 
     {{-- Kartu ringkasa / status box --}}
+
     <div class="row g-3 mb-4">
         {{-- total bahan aktif --}}
         <div class="col-6">
