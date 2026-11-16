@@ -7,6 +7,10 @@
         class="nav-link rounded-3 {{ request()->routeIs('kasir.dashboard') ? 'bg-dark text-white' : 'text-dark' }}">
         <i class="bi bi-grid me-2"></i>Beranda
     </a>
-    <a href="#" class="nav-link text-dark"><i class="bi bi-receipt me-2"></i>Pesanan</a>
-    <a href="#" class="nav-link text-dark"><i class="bi bi-list-ul me-2"></i>Daftar Menu</a>
+    <a href="{{ route('kasir.transaction') }}"
+        class="nav-link rounded-3 {{ request()->routeIs('kasir.transaction') ? 'bg-dark text-white' : 'text-dark' }}"><i
+            class="bi bi-receipt me-2"></i>Pesanan</a>
+    <a href="{{ route('kasir.kasir_menu') }}"
+        class="nav-link rounded-3 {{ request()->routeIs('kasir.kasir_menu') ? 'bg-dark text-white' : 'text-dark' }}"><i
+            class="bi bi-list-ul me-2"></i>Daftar Menu</a>
 </nav>

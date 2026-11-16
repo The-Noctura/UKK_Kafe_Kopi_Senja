@@ -29,4 +29,6 @@ Route::middleware(['auth', 'role:manajer'])->prefix('manajer')->group(function (
 
 Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->group(function () {
   Route::get('/dashboard', fn() => view('kasir.dashboard'))->name('kasir.dashboard');
+  Route::get('/kasir-menu', fn() => view('kasir.kasir_menu'))->name('kasir.kasir_menu');
+  Route::get('/transaction', fn() => view('kasir.transaction'))->name('kasir.transaction');
 });
