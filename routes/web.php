@@ -21,6 +21,10 @@ Route::middleware(['auth', 'role:manajer'])->prefix('manajer')->group(function (
   Route::post('/bahan', [IngredientController::class, 'store'])->name('manajer.ingredient.store');
   Route::put('/bahan/{ingredient}', [IngredientController::class, 'update'])->name('manajer.ingredient.update');
   Route::post('/sync', [ApiController::class, 'sync'])->name('manajer.dashboard.sync');
+  Route::get('/menu', fn() => view('manajer.menu'))->name('manajer.menu');
+  Route::get('/resep', fn() => view('manajer.recipe'))->name('manajer.recipe');
+  Route::get('/stock', fn() => view('manajer.stock'))->name('manajer.stock');
+  Route::get('/laporan', fn() => view('manajer.report'))->name('manajer.report');
 });
 
 Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->group(function () {
