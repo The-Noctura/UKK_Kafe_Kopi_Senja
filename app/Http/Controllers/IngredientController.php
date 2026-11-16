@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Ingredient;
-
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class IngredientController extends Controller
 {
@@ -39,5 +39,25 @@ class IngredientController extends Controller
 
     // mengembalikan ke dashboard dan memberi success
     return redirect()->route('manajer.ingredient')->with('success', 'Bahan berhasil dibuat');
+  }
+
+
+  public function update(Request $request, Ingredient $ingredient)
+  {
+    $validated = $request->validateWithBag('editBahan', [
+      'ingredient_name' => [
+        'required',
+        'string',
+        'max:100',
+        Rule::unique('ingredients', 'ingredient_name')->ignore($ingredient->id),
+      ],
+      'min_stock' => 'required|numeric|decimal:0,3|min:0',
+      'current_price' => 'nullable|numeric|decimal:0,2|min:0'
+    ]);
+
+
+    $ingredient->update($validated);
+
+    return redirect()->route('manajer.ingredient')->with('success', 'Bahan berhasil di update');
   }
 }

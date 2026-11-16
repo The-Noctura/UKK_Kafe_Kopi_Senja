@@ -2,7 +2,6 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\IngredientController;
-use App\Models\Ingredient;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login');
@@ -19,7 +18,7 @@ Route::middleware(['auth', 'role:manajer'])->prefix('manajer')->group(function (
   Route::get('/dashboard', fn() => view('manajer.dashboard'))->name('manajer.dashboard');
   Route::get('/bahan', [IngredientController::class, 'index'])->name('manajer.ingredient');
   Route::post('/bahan', [IngredientController::class, 'store'])->name('manajer.ingredient.store');
-  Route::put('/bahan/{id}', [Ingredient::class, 'edit'])->name('manajer.ingredient.update');
+  Route::put('/bahan/{ingredient}', [IngredientController::class, 'update'])->name('manajer.ingredient.update');
 });
 
 Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->group(function () {

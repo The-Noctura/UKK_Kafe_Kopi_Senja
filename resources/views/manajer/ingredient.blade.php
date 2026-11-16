@@ -134,7 +134,7 @@
                         <td>
                             <div class="d-flex justify-content-center gap-2">
 
-                                {{-- edit sebagai link --}}
+                                {{-- tombol edit trigger modal --}}
                                 <button type="button"
                                     class="btn btn-sm btn-outline-dark rounded-3 font-monospace text-uppercase"
                                     data-bs-toggle="modal" data-bs-target="#modalEditBahan"
