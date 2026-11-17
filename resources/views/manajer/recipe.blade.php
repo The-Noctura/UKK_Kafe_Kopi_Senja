@@ -109,4 +109,53 @@
             {{ $recipes->links('pagination::bootstrap-5') }}
         </div>
     </div>
+
+    {{-- modal untuk form create resep --}}
+    <div class="modal fade" id="modadlTambahResep" @if ($errors->tambahResep->any()) data-auto-show @endif>
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border border-2 border-dark rounded-4">
+                <form action="#" method="POST">
+                    @csrf
+
+                    {{-- header form --}}
+                    <div class="modal-header border-0 pb-0 px-4 pt-4">
+                        <div>
+                            <div class="font-monospace text-uppercase text-secondary small">Data Resep</div>
+                            <h5 class="modal-title fw-bold">Tambah Resep</h5>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    {{-- bory form --}}
+                    <div class="modal-body px-4">
+                        <hr class="border-dark opacity-100 mt-0 mb-4">
+
+                        {{-- nama resep --}}
+                        <div class="mb-4">
+                            <label for="recipe_name" class="form-lavel font-monospace fw-semibold small">Namaa Resep</label>
+                            <input type="text" name="recipe_name" id="recipe_name"
+                                value="{{ $errors->tambahResep->any() ? old('recipe_name') : '' }}"
+                                class="form-control form-control-lg border-2 border-dark rounded-3 @error('recipe_name', 'tambahResep')
+                                  is-invalid
+                                @enderror"
+                                placeholder="Contoh: Matcha Latte" required>
+                            @error('recipe_name', 'tambahResep')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        {{-- section bahan --}}
+                        <div class="mb-3">
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <label class="form-label font-monospace fw-semibold small mb-0">Bahan-Bahan</label>
+                                <button type="button" class="btn btn-outline-dark border-2 rounded-3 small"
+                                    id="btnTambahBahan">
+                                    <i class="bi bi-plus-lg me-1"></i>Tambah Bahan</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 @endsection
