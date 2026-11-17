@@ -9,7 +9,7 @@
 
         <div class="d-flex gap-2">
             {{-- tombol sinkronisasi api dalam bentuk form post karena memicu aksi bukan sekedar pindah halaman --}}
-            <form action="{{ route('manajer.dashboard.sync') }}" method="POST">
+            <form action="{{ route('manajer.ingredient.sync') }}" method="POST">
                 @csrf
                 <button type="submit" class="btn btn-outline-dark border-2 rounded-3">
                     <i class="bi bi-arrow-repeat"></i>
@@ -144,14 +144,6 @@
                                     data-ingredient_name="{{ $ingredient->ingredient_name }}"
                                     data-unit="{{ $ingredient->unit }}" data-min_stock="{{ $ingredient->min_stock }}"
                                     data-current_price="{{ $ingredient->current_price }}">Edit</button>
-
-                                {{-- nonaktif menggunakan form karena mengubah data --}}
-                                <form action="#" method="post">
-                                    @csrf
-                                    @method('PATCH')
-                                    <button type="submit"
-                                        class="btn btn-sm btn-outline-danger rounded-3 font-monospace text-uppercase">Nonaktif</button>
-                                </form>
                             </div>
                         </td>
                     </tr>
