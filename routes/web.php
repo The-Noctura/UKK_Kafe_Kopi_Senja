@@ -3,7 +3,9 @@
 use App\Http\Controllers\ApiController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\IngredientController;
+use App\Http\Controllers\MenuController;
 use App\Http\Controllers\RecipeController;
+use App\Models\Menu;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login');
@@ -18,13 +20,20 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware(['auth', 'role:manajer'])->prefix('manajer')->group(function () {
   Route::get('/dashboard', fn() => view('manajer.dashboard'))->name('manajer.dashboard');
+
   Route::get('/bahan', [IngredientController::class, 'index'])->name('manajer.ingredient');
   Route::post('/bahan', [IngredientController::class, 'store'])->name('manajer.ingredient.store');
   Route::put('/bahan/{ingredient}', [IngredientController::class, 'update'])->name('manajer.ingredient.update');
   Route::post('/sync', [ApiController::class, 'sync'])->name('manajer.ingredient.sync');
-  Route::get('/menu', fn() => view('manajer.menu'))->name('manajer.menu');
+
   Route::get('/resep', [RecipeController::class, 'index'])->name('manajer.recipe');
+
+  Route::get('/menu', [MenuController::class, 'index'])->name('manajer.menu');
+  Route::post('/menu', [MenuController::class, 'store'])->name('manajer.menu.store');
+  Route::post('/bahan/{menu}', [MenuController::class, 'update'])->name('manajer.menu.update');
+
   Route::get('/stock', fn() => view('manajer.stock'))->name('manajer.stock');
+
   Route::get('/laporan', fn() => view('manajer.report'))->name('manajer.report');
 });
 

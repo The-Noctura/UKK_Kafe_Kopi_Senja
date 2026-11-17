@@ -13,11 +13,11 @@ return new class extends Migration
   {
     Schema::create('menus', function (Blueprint $table) {
       $table->id();
-      $table->foreignId('recipe_id')->constrained()->restrictOnDelete();
+      $table->foreignId('recipe_id')->nullable()->constrained()->restrictOnDelete();
       $table->string('menu_name', 100);
-      $table->string('menu_image')->nullable();
       $table->decimal('selling_price', 14, 2)->nullable();
-      $table->enum('status', ['Akitf', 'Nonakitf'])->nullable();
+      $table->enum('kategori', ['Minuman', 'Makanan']);
+      $table->enum('status', ['Aktif', 'Nonakitf'])->nullable();
       $table->enum('availability_status', ['Tersedia', 'Habis'])->nullable();
       $table->timestamps();
     });

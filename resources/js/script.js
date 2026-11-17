@@ -38,3 +38,19 @@ document
         form.elements["min_stock"].value = d.min_stock;
         form.elements["current_price"].value = d.current_price;
     });
+
+// modal edit menu
+document
+    .getElementById("modalEditMenu")
+    ?.addEventListener("show.bs.modal", (e) => {
+        const button = e.relatedTarget;
+        if (!button) return;
+
+        const form = e.target.querySelector("form");
+        const d = button.dataset;
+
+        form.action = d.action;
+        form.elements["id"].value = d.id;
+        form.elements["menu_name"].value = d.menu_name;
+        form.elements["kategori"].value = d.kategori;
+    });

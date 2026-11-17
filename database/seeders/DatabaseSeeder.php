@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
       UserSeeder::class,
       IngredientSeeder::class,
       RecipeSeeder::class,
+      MenuSeeder::class,
     ]);
   }
 }
