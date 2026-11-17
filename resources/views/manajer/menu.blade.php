@@ -59,13 +59,12 @@
             <div class="card border border-2 border-dark rounded-3 h-100">
                 <div class="card-body p-2">
                     <div class="d-flex justify-content-between align-items-center border-bottom p-1 mb-2">
-                        <span class="font-monoscpace text-uppercse small">
+                        <span class="font-monospace text-uppercase small">
                             <span class="d-inline-block bg-warning rounded-circle p-1 me-1"></span>Menu Tanpa Resep
                         </span>
                         <i class="bi bi-exclamation-triangle text-warning emphasis"></i>
                     </div>
-                    <span class="display-6 fw-bold font-monospace text-warning emphasis">{{ $totalMenuTanpaResep }}
-                    </span>
+                    <span class="display-6 fw-bold font-monospace text-warning emphasis">{{ $totalMenuTanpaResep }}</span>
                     <span class="text-warning-emphasis ms-1">Perlu Konfigurasi Segera</span>
                 </div>
             </div>
@@ -79,7 +78,7 @@
                 <tr>
                     <th>#</th>
                     <th>Nama Menu</th>
-                    <th class="text-center">Harga Menu</th>
+                    <th class="text-end">Harga Menu</th>
                     <th class="text-center">Kategori</th>
                     <th class="text-center">Status</th>
                     <th class="text-center">Ketersediaan</th>
@@ -95,40 +94,32 @@
                         <td class="font-monospace text-secondary">
                             {{ sprintf('%02d', $menuPaginate->firstItem() + $loop->index) }}
                         </td>
-
-                        {{-- nama + badge --}}
-                        <td>
-                            <span class="fw-semibold">{{ $menu->menu_name }}</span>
-                        </td>
-
-                        {{-- harga per satuan --}}
+                        <td><span class="fw-semibold">{{ $menu->menu_name }}</span></td>
                         <td class="text-end font-monospace">
                             <span class="fw-bold">Rp {{ number_format($menu->selling_price, 0, ',', '.') }}</span>
-                            {{-- <span class="text-secondary small">{{ $menu->unit }}</span> --}}
+
+                        </td>
+                        <td class="text-center"><span class="font-monospace">{{ $menu->kategori }}</span></td>
+                        <td class="text-center">
+                            @if ($menu->status === 'Aktif')
+                                <span
+                                    class="badge rounded-pill bg-success-subtle text-success-emphasis border border-success font-monospace">
+                                    {{ $menu->status }}
+                                </span>
+                            @else
+                                <span class="badge rounded-pill bg-white text-dark border border-dark font-monospace">
+                                    {{ $menu->status }} </span>
+                            @endif
                         </td>
 
-                        {{-- kategori --}}
-                        <td class="text-end">
-                            <span class="font-monospace">{{ $menu->kategori }}</span>
-                        </td>
-
-                        {{-- status --}}
-                        <td class="text-end">
-                            <span
-                                class="badge rounded-pill font-monospace {{ $menu->status === 'Aktif' ? 'bg-success' : ($menu->status === 'Nonaktif' ? 'bg-secondary' : 'bg-white text-dark border border-dark') }}">{{ $menu->status }}</span>
-                        </td>
-
-                        {{-- ketersediaan --}}
-                        <td class="text-end">
+                        <td class="text-center">
                             <span
                                 class="font-monospace {{ $menu->availability_status === 'Habis' ? 'rounded-3 bg-danger text-white px-2 py-1' : '' }}">{{ $menu->availability_status }}</span>
                         </td>
 
                         {{-- tombol Aksi --}}
                         <td>
-                            <div class="d-flex justify-content-end gap-2">
-
-                                {{-- tombol detail --}}
+                            <div class="d-flex justify-content-center gap-2">
                                 <button type="button"
                                     class="btn btn-sm btn-outline-dark rounded-3 font-monospace text-uppercase"
                                     data-bs-toggle="modal" data-bs-target="#modalDetailMenu" data-id="{{ $menu->id }}"
@@ -160,7 +151,7 @@
     </div>
 
     {{-- pagination --}}
-    <div class="bg-body-secondary border border-top-0 border-dark px-3 py-2 d-flex justify content-end">
+    <div class="bg-body-secondary border border-top-0 border-dark px-3 py-2 d-flex justify-content-end">
         {{ $menuPaginate->links('pagination::bootstrap-5') }}
     </div>
 
@@ -205,7 +196,7 @@
                             <label for="unit" class="form-label font-monospace fw-semibold small">Resep
                                 <span class="fw-normal text-secondary">(opsional)</span></label>
                             <select name="recipe_id" id="recipe_id"
-                                class="form-select form-select lg border-2 border-dark rounded-3 @error('recipe_id', 'tambahMenu')
+                                class="form-select form-select-lg border-2 border-dark rounded-3 @error('recipe_id', 'tambahMenu')
                                   is-invalid
                                 @enderror">
                                 <option>Tanpa Resep</option>
@@ -225,7 +216,7 @@
                         <div class="mb-3">
                             <label for="kategori" class="form-label font-monospace fw-semibold small">Satuan</label>
                             <select name="kategori" id="kategori"
-                                class="form-select form-select lg border-2 border-dark rounded-3 @error('kategori', 'tambahMenu')
+                                class="form-select form-select-lg border-2 border-dark rounded-3 @error('kategori', 'tambahMenu')
                                   is-invalid
                                 @enderror"
                                 required>
@@ -260,13 +251,14 @@
                                 <div class="invalid-feedback d-block">{{ $message }}</div>
                             @enderror
                         </div>
+                    </div>
 
-                        {{-- body footer --}}
-                        <div class="modal-footer border-0 px-4 pb-4">
-                            <button type="button" class="btn btn-outline-dark border-2 rounded-3"
-                                data-bs-dismiss="modal">Batal</button>
-                            <button type="submit" class="btn btn-dark rounded-3 fw-semibold">Simpan Menu</button>
-                        </div>
+                    {{-- body footer --}}
+                    <div class="modal-footer border-0 px-4 pb-4">
+                        <button type="button" class="btn btn-outline-dark border-2 rounded-3"
+                            data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-dark rounded-3 fw-semibold">Simpan Menu</button>
+                    </div>
                 </form>
             </div>
         </div>

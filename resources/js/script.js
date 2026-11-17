@@ -54,3 +54,157 @@ document
         form.elements["menu_name"].value = d.menu_name;
         form.elements["kategori"].value = d.kategori;
     });
+
+// modal tambah resep
+function initModalTambahResep() {
+    const btnTambahBahan = document.getElementById("btnTambahBahan");
+    const panelPilihBahan = document.getElementById("panelPilihBahan");
+    const selectBahan = document.getElementById("selectBahan");
+    const inputTakaran = document.getElementById("inputTakaran");
+    const labelSatuan = document.getElementById("labelSatuan");
+    const btnKonfirmasiBahan = document.getElementById("btnKonfirmasiBahan");
+    const listBahan = document.getElementById("listBahan");
+    const hiddenInputs = document.getElementById("hiddenInputs");
+    const placeholderBahanKosong = document.getElementById(
+        "placeholderBahanKosong",
+    );
+    const modalTambahResep = document.getElementById("modalTambahResep");
+
+    if (
+        !btnTambahBahan ||
+        !panelPilihBahan ||
+        !selectBahan ||
+        !inputTakaran ||
+        !labelSatuan ||
+        !btnKonfirmasiBahan ||
+        !listBahan ||
+        !hiddenInputs ||
+        !placeholderBahanKosong ||
+        !modalTambahResep
+    ) {
+        return;
+    }
+
+    let bahanIndex = 0;
+    const selectedIds = new Set();
+
+    btnTambahBahan.onclick = () => {
+        panelPilihBahan.classList.toggle("d-none");
+        selectBahan.value = "";
+        inputTakaran.value = "";
+        labelSatuan.textContent = "-";
+    };
+
+    selectBahan.onchange = () => {
+        const selected = selectBahan.options[selectBahan.selectedIndex];
+        labelSatuan.textContent =
+            selected && selected.dataset.unit ? selected.dataset.unit : "-";
+
+        Array.from(selectBahan.options).forEach((opt) => {
+            opt.disabled = selectedIds.has(opt.value);
+        });
+    };
+
+    btnKonfirmasiBahan.onclick = () => {
+        const id = selectBahan.value;
+        const takaran = inputTakaran.value;
+        const selected = selectBahan.options[selectBahan.selectedIndex];
+
+        if (!id || !selected || !takaran || Number.parseFloat(takaran) <= 0) {
+            return;
+        }
+
+        const nama = selected.dataset.name ?? "";
+        const satuan = selected.dataset.unit ?? "";
+
+        selectedIds.add(id);
+        placeholderBahanKosong.classList.add("d-none");
+
+        const baris = document.createElement("div");
+        baris.className =
+            "d-flex align-items-center justify-content-between border border-2 border-dark rounded-3 px-3 py-2 mb-2";
+        baris.dataset.id = id;
+        baris.innerHTML = `
+            <span class="font-monospace small fw-semibold">${nama}</span>
+            <div class="d-flex align-items-center gap-3">
+                <span class="font-monospace small text-secondary">${takaran} ${satuan}</span>
+                <button type="button" class="btn btn-sm btn-outline-danger border-2 rounded-3 btnHapusBahan">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        `;
+        listBahan.appendChild(baris);
+
+        const hiddenId = document.createElement("input");
+        hiddenId.type = "hidden";
+        hiddenId.name = `ingredients[${bahanIndex}][ingredient_id]`;
+        hiddenId.value = id;
+        hiddenId.dataset.hiddenFor = id;
+
+        const hiddenQty = document.createElement("input");
+        hiddenQty.type = "hidden";
+        hiddenQty.name = `ingredients[${bahanIndex}][quantity]`;
+        hiddenQty.value = takaran;
+        hiddenQty.dataset.hiddenFor = id;
+
+        hiddenInputs.appendChild(hiddenId);
+        hiddenInputs.appendChild(hiddenQty);
+
+        bahanIndex += 1;
+
+        selectBahan.value = "";
+        inputTakaran.value = "";
+        labelSatuan.textContent = "-";
+        panelPilihBahan.classList.add("d-none");
+
+        Array.from(selectBahan.options).forEach((opt) => {
+            opt.disabled = selectedIds.has(opt.value);
+        });
+    };
+
+    listBahan.onclick = (e) => {
+        const btn = e.target.closest(".btnHapusBahan");
+        if (!btn) return;
+
+        const baris = btn.closest("[data-id]");
+        if (!baris) return;
+
+        const id = baris.dataset.id;
+        baris.remove();
+
+        hiddenInputs
+            .querySelectorAll(`[data-hidden-for="${id}"]`)
+            .forEach((el) => el.remove());
+
+        selectedIds.delete(id);
+        Array.from(selectBahan.options).forEach((opt) => {
+            opt.disabled = selectedIds.has(opt.value);
+        });
+
+        if (listBahan.querySelectorAll("[data-id]").length === 0) {
+            placeholderBahanKosong.classList.remove("d-none");
+        }
+    };
+
+    modalTambahResep.onhidden = () => {
+        panelPilihBahan.classList.add("d-none");
+        listBahan.querySelectorAll("[data-id]").forEach((el) => el.remove());
+        hiddenInputs.innerHTML = "";
+        placeholderBahanKosong.classList.remove("d-none");
+        selectedIds.clear();
+        bahanIndex = 0;
+        selectBahan.value = "";
+        inputTakaran.value = "";
+        labelSatuan.textContent = "-";
+        Array.from(selectBahan.options).forEach((opt) => {
+            opt.disabled = false;
+        });
+    };
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const modalTambahResep = document.getElementById("modalTambahResep");
+    if (!modalTambahResep) return;
+
+    modalTambahResep.addEventListener("show.bs.modal", initModalTambahResep);
+});

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Ingredient;
 use App\Models\Recipe;
 
 // use Illuminate\Http\Request;
@@ -14,6 +15,10 @@ class RecipeController extends Controller
 
     $totalAktif = Recipe::where('status', '=', 'aktif')->count();
 
-    return view('manajer.recipe', compact('recipes', 'totalAktif'));
+    $ingredients = Ingredient::select('id', 'ingredient_name', 'unit')
+      ->orderBy('ingredient_name')
+      ->get();
+
+    return view('manajer.recipe', compact('recipes', 'totalAktif', 'ingredients'));
   }
 }
