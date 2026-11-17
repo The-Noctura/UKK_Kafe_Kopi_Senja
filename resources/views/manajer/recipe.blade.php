@@ -5,7 +5,7 @@
 @section('content')
     {{-- header halaman --}}
     <div class="d-flex justify-content-between align-items-center pb-3 mb-4 border-bottom border-dark">
-        <h1 class="fw-bold mb-5">Resep</h1>
+        <h1 class="fw-bold mb-3">Resep</h1>
 
         <button type="button" class="btn btn-dark rounded-3 font-monospace text-uppercase small" data-bs-toggle="modal"
             data-bs-target="#modalTambahResep">
@@ -13,21 +13,6 @@
         </button>
     </div>
 
-    {{-- Kartu ringkasan --}}
-    <div class="row g-3 mb-4">
-        <div class="col-6">
-            <div class="card border border-dark rounded-3 h-100">
-                <div class="card-body p-2">
-                    <div class="d-flex justify-content-between align-items-center border-bottom pb-1 mb-2">
-                        <span class="font-monospace text-uppercase small">Total Resep Aktif</span>
-                        <span class="badge rounded-pill bg-dark font-monospace text-uppercase">Aktif</span>
-                    </div>
-                    <span class="display-6 fw-bold font-monospace">{{ $totalAktif }}</span>
-                    <span class="text-secondary ms-1">Formulasi Aktif</span>
-                </div>
-            </div>
-        </div>
-    </div>
 
     {{-- Table Resep --}}
     <div class="rounded-4 border overflow-hidden">
@@ -44,10 +29,6 @@
 
             <tbody>
                 @forelse ($recipes as $recipe)
-                    @php
-                        $aktif = $recipe->status === 'Aktif';
-                    @endphp
-
                     <tr>
                         {{-- nomor urut resep yang akan berlanjut pada paginate --}}
                         <td class="font-monospace text-secondary">
