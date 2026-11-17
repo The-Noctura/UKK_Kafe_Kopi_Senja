@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Menu;
 use App\Models\Recipe;
+use Illuminate\Http\Request;
 
 class MenuController extends Controller
 {
@@ -25,5 +26,17 @@ class MenuController extends Controller
     return back();
   }
 
-  public function store() {}
+  public function store(Request $request)
+  {
+    $validated = $request->validateWithBag('tambahMenu', [
+      'menu_name' => 'required|string|unique:menus,menu_name|max:100',
+      'recipe_id' => 'nullable|exists:recipes,id',
+      'kategori' => 'required|in:Minuman, Makanan',
+      'selling_price' => 'required|numeric|decimal:0,2|min:0'
+    ]);
+
+    Menu::create($validated);
+
+    return redirect()->route('manajer.menu')->with('succes', 'Menu berhasil dibuat');
+  }
 }

@@ -221,6 +221,7 @@
                             @enderror
                         </div>
 
+                        {{-- kategori --}}
                         <div class="mb-3">
                             <label for="kategori" class="form-label font-monospace fw-semibold small">Satuan</label>
                             <select name="kategori" id="kategori"
