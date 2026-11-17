@@ -143,7 +143,7 @@ function initModalTambahResep() {
 
         const hiddenQty = document.createElement("input");
         hiddenQty.type = "hidden";
-        hiddenQty.name = `ingredients[${bahanIndex}][quantity]`;
+        hiddenQty.name = `ingredients[${bahanIndex}][amount]`;
         hiddenQty.value = takaran;
         hiddenQty.dataset.hiddenFor = id;
 

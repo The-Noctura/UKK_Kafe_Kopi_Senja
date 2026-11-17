@@ -5,7 +5,6 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\IngredientController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\RecipeController;
-use App\Models\Menu;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login');
@@ -14,31 +13,32 @@ Route::post('/logout', [AuthController::class, 'destroy'])->middleware('auth')->
 Route::post('/ganti_password', [AuthController::class, 'gantiPasswordSendiri'])->middleware(['auth', 'throttle:6,1'])->name('gantipassword.update');
 
 Route::middleware('guest')->group(function () {
-  Route::get('/login', [AuthController::class, 'create'])->name('login');
-  Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+    Route::get('/login', [AuthController::class, 'create'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 });
 
 Route::middleware(['auth', 'role:manajer'])->prefix('manajer')->group(function () {
-  Route::get('/dashboard', fn() => view('manajer.dashboard'))->name('manajer.dashboard');
+    Route::get('/dashboard', fn () => view('manajer.dashboard'))->name('manajer.dashboard');
 
-  Route::get('/bahan', [IngredientController::class, 'index'])->name('manajer.ingredient');
-  Route::post('/bahan', [IngredientController::class, 'store'])->name('manajer.ingredient.store');
-  Route::put('/bahan/{ingredient}', [IngredientController::class, 'update'])->name('manajer.ingredient.update');
-  Route::post('/sync', [ApiController::class, 'sync'])->name('manajer.ingredient.sync');
+    Route::get('/bahan', [IngredientController::class, 'index'])->name('manajer.ingredient');
+    Route::post('/bahan', [IngredientController::class, 'store'])->name('manajer.ingredient.store');
+    Route::put('/bahan/{ingredient}', [IngredientController::class, 'update'])->name('manajer.ingredient.update');
+    Route::post('/sync', [ApiController::class, 'sync'])->name('manajer.ingredient.sync');
 
-  Route::get('/resep', [RecipeController::class, 'index'])->name('manajer.recipe');
+    Route::get('/resep', [RecipeController::class, 'index'])->name('manajer.recipe');
+    Route::post('/resep', [RecipeController::class, 'store'])->name('manajer.recipe.store');
 
-  Route::get('/menu', [MenuController::class, 'index'])->name('manajer.menu');
-  Route::post('/menu', [MenuController::class, 'store'])->name('manajer.menu.store');
-  Route::post('/bahan/{menu}', [MenuController::class, 'update'])->name('manajer.menu.update');
+    Route::get('/menu', [MenuController::class, 'index'])->name('manajer.menu');
+    Route::post('/menu', [MenuController::class, 'store'])->name('manajer.menu.store');
+    Route::post('/bahan/{menu}', [MenuController::class, 'update'])->name('manajer.menu.update');
 
-  Route::get('/stock', fn() => view('manajer.stock'))->name('manajer.stock');
+    Route::get('/stock', fn () => view('manajer.stock'))->name('manajer.stock');
 
-  Route::get('/laporan', fn() => view('manajer.report'))->name('manajer.report');
+    Route::get('/laporan', fn () => view('manajer.report'))->name('manajer.report');
 });
 
 Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->group(function () {
-  Route::get('/dashboard', fn() => view('kasir.dashboard'))->name('kasir.dashboard');
-  Route::get('/kasir-menu', fn() => view('kasir.kasir_menu'))->name('kasir.kasir_menu');
-  Route::get('/transaction', fn() => view('kasir.transaction'))->name('kasir.transaction');
+    Route::get('/dashboard', fn () => view('kasir.dashboard'))->name('kasir.dashboard');
+    Route::get('/kasir-menu', fn () => view('kasir.kasir_menu'))->name('kasir.kasir_menu');
+    Route::get('/transaction', fn () => view('kasir.transaction'))->name('kasir.transaction');
 });

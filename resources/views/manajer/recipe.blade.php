@@ -38,7 +38,6 @@
                     <th>Nama Resep</th>
                     <th>Menu Terkait</th>
                     <th>Jumlah Bahan</th>
-                    <th class="text-center">Status</th>
                     <th class="text-center">Aksi</th>
                 </tr>
             </thead>
@@ -63,17 +62,7 @@
                         {{-- jumlah baha --}}
                         <td class="font-monospace small">{{ $recipe->recipe_details_count }} Bahan</td>
 
-                        {{-- status --}}
-                        <td class="text-center">
-                            @if ($aktif)
-                                <span
-                                    class="badge rounded-pill bg-success-subtle text-success-emphasis border border-success font-monospace">Aktif</span>
-                            @else
-                                <span class="badge rounded-pill bg-white text-dark border border-dark font-monospace">
-                                    <i class="bi bi-circle small me-1"></i>
-                                    Nonaktif</span>
-                            @endif
-                        </td>
+
 
                         {{-- aksi --}}
                         <td>
@@ -86,13 +75,7 @@
                                 <button type="button" data-id="{{ $recipe->id }}"
                                     class="btn btn-sm btn-outline-dark rounded-3 font-monospace text-uppercase">Edit</button>
 
-                                {{-- nonaktifkan --}}
-                                <form action="#" method="POST">
-                                    @csrf
-                                    @method('PATCH')
-                                    <button type="submit"
-                                        class="btn btn-sm btn-outline-danger rounded-3 font-monospace text-uppercase">Nonaktifkan</button>
-                                </form>
+
                             </div>
                         </td>
                     </tr>

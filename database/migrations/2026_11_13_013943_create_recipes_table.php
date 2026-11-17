@@ -14,7 +14,6 @@ return new class extends Migration
     Schema::create('recipes', function (Blueprint $table) {
       $table->id();
       $table->string('recipe_name', 100);
-      $table->enum('status', ['Aktif', 'Nonakitf']);
       $table->timestamps();
     });
   }
