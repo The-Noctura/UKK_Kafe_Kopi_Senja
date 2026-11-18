@@ -123,14 +123,10 @@
                                     data-menu_name="{{ $menu->menu_name }}" data-unit="{{ $menu->unit }}"
                                     data-min_stock="{{ $menu->min_stock }}"
                                     data-current_price="{{ $menu->current_price }}">Detail</button>
-                                {{-- tombol edit trigger modal --}}
-                                {{-- <button type="button"
-                                    class="btn btn-sm btn-outline-dark rounded-3 font-monospace text-uppercase"
-                                    data-bs-toggle="modal" data-bs-target="#modalEditMenu"
-                                    data-action="{{ route('manajer.menu.update', $menu) }}" data-id="{{ $menu->id }}"
-                                    data-ingredient_name="{{ $menu->menu_name }}" data-unit="{{ $menu->unit }}"
-                                    data-min_stock="{{ $menu->min_stock }}"
-                                    data-current_price="{{ $menu->current_price }}">Edit</button> --}}
+
+                                {{-- tombol edit trigger --}}
+                                <a href="{{ route('manajer.menu.edit', $menu) }}"
+                                    class="btn btn-sm btn-outline-dark rounded-3 font-monospace text-uppercase">Edit</a>
 
                                 {{-- nonaktif --}}
                                 <form method="POST" action="#">

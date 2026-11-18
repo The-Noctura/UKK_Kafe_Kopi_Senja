@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Menu;
 use App\Models\Recipe;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class MenuController extends Controller
 {
@@ -19,11 +20,6 @@ class MenuController extends Controller
     $recipes = Recipe::select('id', 'recipe_name')->orderBy('recipe_name')->get();
 
     return view('manajer.menu.index', compact('menuPaginate', 'totalMenu', 'totalMenuAktif', 'totalMenuTersedia', 'totalMenuTanpaResep', 'recipes'));
-  }
-
-  public function update()
-  {
-    return back();
   }
 
   public function create()
@@ -51,5 +47,31 @@ class MenuController extends Controller
     Menu::create($validated);
 
     return redirect()->route('manajer.menu')->with('success', 'Menu berhasil dibuat');
+  }
+
+  public function edit(Menu $menu)
+  {
+    $recipes = Recipe::select('id', 'recipe_name')->orderBy('recipe_name')->get();
+
+    return view('manajer.menu.edit', compact('menu', 'recipes'));
+  }
+
+  public function update(Request $request, Menu $menu)
+  {
+    $validated = $request->validate([
+      'menu_name' => ['required', 'string', 'max:100', Rule::unique('menus', 'menu_name')->ignore($menu->id)],
+      'recipe_id' => 'nullable|exists:recipes,id',
+      'kategori' => 'required|in:Minuman,Makanan',
+      'selling_price' => 'required|numeric|decimal:0,2|min:0',
+    ]);
+
+    // resep dilepas lewat edit -> menu ikut dinonaktifkan, sama seperti saat dibuat
+    if (empty($validated['recipe_id'])) {
+      $validated['status'] = 'Nonaktif';
+    }
+
+    $menu->update($validated);
+
+    return redirect()->route('manajer.menu')->with('success', 'Menu berhasil diperbarui');
   }
 }
