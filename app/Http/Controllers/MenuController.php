@@ -101,4 +101,19 @@ class MenuController extends Controller
 
     return view('manajer.menu.show', compact('menu', 'rows', 'hpp', 'margin'));
   }
+
+  public function toggleStatus(Menu $menu)
+  {
+    $aktif = $menu->status === 'Aktif';
+
+    // menu tanpa resep harus tetap Nonaktif (aturan yang sudah kita sepakati)
+    if (! $aktif && $menu->recipe_id === null) {
+      return back()->with('error', 'Menu tanpa resep tidak bisa diaktifkan.');
+    }
+
+    // dibalik dari kondisi sekarang: Aktif -> Nonaktif, selain itu -> Aktif
+    $menu->update(['status' => $aktif ? 'Nonaktif' : 'Aktif']);
+
+    return back()->with('success', 'Status menu berhasil diubah');
+  }
 }

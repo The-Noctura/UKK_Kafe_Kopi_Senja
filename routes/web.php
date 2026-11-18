@@ -43,6 +43,7 @@ Route::middleware(['auth', 'role:manajer'])->prefix('manajer')->group(function (
   Route::get('/menu/{menu}', [MenuController::class, 'show'])->name('manajer.menu.show');
   Route::get('/menu/{menu}/edit', [MenuController::class, 'edit'])->name('manajer.menu.edit');
   Route::put('/menu/{menu}', [MenuController::class, 'update'])->name('manajer.menu.update');
+  Route::patch('/menu/{menu}/status', [MenuController::class, 'toggleStatus'])->name('manajer.menu.status');
 
   // stock
   Route::get('/stock', fn() => view('manajer.stock'))->name('manajer.stock');

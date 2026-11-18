@@ -125,11 +125,17 @@
                                     class="btn btn-sm btn-outline-dark rounded-3 font-monospace text-uppercase">Edit</a>
 
                                 {{-- nonaktif --}}
-                                <form method="POST" action="#">
+                                <form method="POST" action="{{ route('manajer.menu.status', $menu) }}">
                                     @csrf
                                     @method('PATCH')
-                                    <button type="submit"
-                                        class="btn btn-sm btn-outline-danger rounded-3 font-monospace text-uppercase">Nonaktif</button>
+                                    {{-- tombol mengikuti status saat ini: aktif -> tawarkan Nonaktif, selain itu -> Aktifkan --}}
+                                    @if ($menu->status === 'Aktif')
+                                        <button type="submit"
+                                            class="btn btn-sm btn-outline-danger rounded-3 font-monospace text-uppercase">Nonaktif</button>
+                                    @else
+                                        <button type="submit"
+                                            class="btn btn-sm btn-outline-success rounded-3 font-monospace text-uppercase">Aktifkan</button>
+                                    @endif
                                 </form>
                             </div>
                         </td>
