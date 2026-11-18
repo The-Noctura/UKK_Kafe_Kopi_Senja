@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
     $this->call([
       UserSeeder::class,
       IngredientSeeder::class,
-      RecipeSeeder::class,
+      // RecipeSeeder::class,
       MenuSeeder::class,
     ]);
   }
