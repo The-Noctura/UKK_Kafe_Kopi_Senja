@@ -29,9 +29,9 @@ class MenuSeeder extends Seeder
       ['Kopi Susu Gula Aren',   15000, 'Minuman', 'Aktif',    'Tersedia'],
       ['Jus Alpukat',           14000, 'Minuman', 'Aktif',    'Habis'],
       ['Pisang Goreng Keju',    12000, 'Makanan', 'Aktif',    'Tersedia'],
-      ['Roti Bakar Coklat',     13000, 'Makanan', 'Nonakitf', 'Habis'],
-      ['Kwetiau Siram',         27000, 'Makanan', 'Nonakitf', 'Habis'],
-      ['Pempek Kapal Selam',    26000, 'Makanan', 'Nonakitf', 'Habis'],
+      ['Roti Bakar Coklat',     13000, 'Makanan', 'Nonaktif', 'Habis'],
+      ['Kwetiau Siram',         27000, 'Makanan', 'Nonaktif', 'Habis'],
+      ['Pempek Kapal Selam',    26000, 'Makanan', 'Nonaktif', 'Habis'],
     ];
 
     $rows = array_map(fn($m) => [

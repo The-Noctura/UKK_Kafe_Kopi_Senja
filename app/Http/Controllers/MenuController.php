@@ -18,7 +18,7 @@ class MenuController extends Controller
     $totalMenuTanpaResep = Menu::whereNull('recipe_id')->count();
     $recipes = Recipe::select('id', 'recipe_name')->orderBy('recipe_name')->get();
 
-    return view('manajer.menu', compact('menuPaginate', 'totalMenu', 'totalMenuAktif', 'totalMenuTersedia', 'totalMenuTanpaResep', 'recipes'));
+    return view('manajer.menu.index', compact('menuPaginate', 'totalMenu', 'totalMenuAktif', 'totalMenuTersedia', 'totalMenuTanpaResep', 'recipes'));
   }
 
   public function update()
@@ -26,17 +26,30 @@ class MenuController extends Controller
     return back();
   }
 
+  public function create()
+  {
+    // hanya id + nama, karena view cuma butuh itu untuk dropdown
+    $recipes = Recipe::select('id', 'recipe_name')->orderBy('recipe_name')->get();
+
+    return view('manajer.menu.create', compact('recipes'));
+  }
+
   public function store(Request $request)
   {
-    $validated = $request->validateWithBag('tambahMenu', [
-      'menu_name' => 'required|string|unique:menus,menu_name|max:100',
+    // validate() biasa: kalau gagal otomatis kembali ke form dengan old() dan $errors
+    $validated = $request->validate([
+      'menu_name' => 'required|string|max:100|unique:menus,menu_name',
       'recipe_id' => 'nullable|exists:recipes,id',
-      'kategori' => 'required|in:Minuman, Makanan',
-      'selling_price' => 'required|numeric|decimal:0,2|min:0'
+      'kategori' => 'required|in:Minuman,Makanan', // tanpa spasi setelah koma
+      'selling_price' => 'required|numeric|decimal:0,2|min:0',
     ]);
+
+    if (empty($validated['recipe_id'])) {
+      $validated['status'] = 'Nonaktif';
+    }
 
     Menu::create($validated);
 
-    return redirect()->route('manajer.menu')->with('succes', 'Menu berhasil dibuat');
+    return redirect()->route('manajer.menu')->with('success', 'Menu berhasil dibuat');
   }
 }

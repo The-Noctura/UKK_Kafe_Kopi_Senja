@@ -17,7 +17,7 @@ return new class extends Migration
       $table->string('menu_name', 100);
       $table->decimal('selling_price', 14, 2)->nullable();
       $table->enum('kategori', ['Minuman', 'Makanan']);
-      $table->enum('status', ['Aktif', 'Nonakitf'])->nullable();
+      $table->enum('status', ['Aktif', 'Nonaktif'])->nullable();
       $table->enum('availability_status', ['Tersedia', 'Habis'])->nullable();
       $table->timestamps();
     });

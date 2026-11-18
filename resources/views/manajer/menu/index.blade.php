@@ -7,12 +7,9 @@
     <div class="d-flex justify-content-between align-items-center pb-3 mb-4 border-bottom border-dark">
         <h1 class="fw-bold mb-6">Menu</h1>
 
-        <div class="d-flex gap-2">
-            <button type="button" class="btn btn-dark rounded-3 font-monospace text-uppercase small" data-bs-toggle="modal"
-                data-bs-target="#modalTambahMenu">
-                <i class="bi bi-plus-lg me-1"></i>Tambah Menu
-            </button>
-        </div>
+        <a href="{{ route('manajer.menu.create') }}" class="btn btn-dark rounded-3 font-monospace text-uppercase small">
+            <i class="bi bi-plus-lg me-1"></i>Tambah Menu
+        </a>
     </div>
 
     {{-- Kartu ringkasa / status box --}}
@@ -127,13 +124,13 @@
                                     data-min_stock="{{ $menu->min_stock }}"
                                     data-current_price="{{ $menu->current_price }}">Detail</button>
                                 {{-- tombol edit trigger modal --}}
-                                <button type="button"
+                                {{-- <button type="button"
                                     class="btn btn-sm btn-outline-dark rounded-3 font-monospace text-uppercase"
                                     data-bs-toggle="modal" data-bs-target="#modalEditMenu"
                                     data-action="{{ route('manajer.menu.update', $menu) }}" data-id="{{ $menu->id }}"
                                     data-ingredient_name="{{ $menu->menu_name }}" data-unit="{{ $menu->unit }}"
                                     data-min_stock="{{ $menu->min_stock }}"
-                                    data-current_price="{{ $menu->current_price }}">Edit</button>
+                                    data-current_price="{{ $menu->current_price }}">Edit</button> --}}
 
                                 {{-- nonaktif --}}
                                 <form method="POST" action="#">

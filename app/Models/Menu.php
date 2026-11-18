@@ -12,6 +12,7 @@ class Menu extends Model
     'recipe_id',
     'menu_name',
     'menu_image',
+    'kategori',
     'selling_price',
     'status',
     'availability_status'
