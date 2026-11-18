@@ -117,12 +117,8 @@
                         {{-- tombol Aksi --}}
                         <td>
                             <div class="d-flex justify-content-center gap-2">
-                                <button type="button"
-                                    class="btn btn-sm btn-outline-dark rounded-3 font-monospace text-uppercase"
-                                    data-bs-toggle="modal" data-bs-target="#modalDetailMenu" data-id="{{ $menu->id }}"
-                                    data-menu_name="{{ $menu->menu_name }}" data-unit="{{ $menu->unit }}"
-                                    data-min_stock="{{ $menu->min_stock }}"
-                                    data-current_price="{{ $menu->current_price }}">Detail</button>
+                                <a href="{{ route('manajer.menu.show', $menu) }}"
+                                    class="btn btn-sm btn-outline-dark rounded-3 font-monospace text-uppercase">Detail</a>
 
                                 {{-- tombol edit trigger --}}
                                 <a href="{{ route('manajer.menu.edit', $menu) }}"
@@ -149,111 +145,5 @@
     </div>
 
 
-    {{-- modal tambah menu --}}
-    <div class="modal fade" id="modalTambahMenu" @if ($errors->tambahMenu->any()) data-auto-show @endif>
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border border-2 border-dark rounded-4">
-                <form action="{{ route('manajer.menu.store') }}" method="POST">
-                    @csrf
 
-                    {{-- body header --}}
-                    <div class="modal-header border-0 pb-0 px-4 pt-4">
-                        <div>
-                            <div class="font-monospace text-uppercase text-secondary small">Data Menu</div>
-                            <h5 class="modal-title fw-bold">Tambah Menu</h5>
-                        </div>
-                        {{-- button X --}}
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-
-                    {{-- body form --}}
-                    <div class="modal-body px-4">
-                        <hr class="border-dark opacity-100 mt-0 mb-4">
-
-                        {{-- Nama Menu --}}
-                        <div class="mb-3">
-                            <label for="nama" class="form-label font-monospace fw-semibold small">Nama Menu</label>
-                            <input type="text" id="nama" name="menu_name"
-                                value="{{ $errors->tambahMenu->any() ? old('menu_name') : '' }}"
-                                class="form-control form-control-lg border-2 border-dark rounded-3 @error('menu_name', 'tambahMenu')
-                                  is-invalid
-                                @enderror"
-                                placeholder="Contoh : Es Kopi Susu" required>
-                            @error('menu_name', 'tambahMenu')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
-
-                        {{-- Resep --}}
-                        <div class="mb-3">
-                            <label for="unit" class="form-label font-monospace fw-semibold small">Resep
-                                <span class="fw-normal text-secondary">(opsional)</span></label>
-                            <select name="recipe_id" id="recipe_id"
-                                class="form-select form-select-lg border-2 border-dark rounded-3 @error('recipe_id', 'tambahMenu')
-                                  is-invalid
-                                @enderror">
-                                <option>Tanpa Resep</option>
-
-                                @foreach ($recipes as $recipe)
-                                    <option value="{{ $recipe->id }}"
-                                        {{ $errors->tambahMenu->any() && old('recipe_id') === $recipe_id ? 'selected' : '' }}>
-                                        {{ $recipe->recipe_name }}</option>
-                                @endforeach
-                            </select>
-                            @error('recipe', 'tambahMenu')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
-
-                        {{-- kategori --}}
-                        <div class="mb-3">
-                            <label for="kategori" class="form-label font-monospace fw-semibold small">Satuan</label>
-                            <select name="kategori" id="kategori"
-                                class="form-select form-select-lg border-2 border-dark rounded-3 @error('kategori', 'tambahMenu')
-                                  is-invalid
-                                @enderror"
-                                required>
-                                <option value="" disabled
-                                    {{ $errors->tambahMenu->any() && old('kategori') ? '' : 'selected' }}>Pilihan</option>
-                                @foreach (['Makanan', 'Minuman'] as $kategori)
-                                    <option value="{{ $kategori }}"
-                                        {{ $errors->tambahMenu->any() && old('kategori') === $kategori ? 'selected' : '' }}>
-                                        {{ $kategori }}</option>
-                                @endforeach
-                            </select>
-                            @error('kategori', 'tambahMenu')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
-
-                        {{-- harga jual --}}
-                        <div class="mb-3">
-                            <label for="selling_price" class="form-label font-monospace fw-semibold small">
-                                Harga Jual</span>
-                            </label>
-                            <div class="input-group input-group-lg">
-                                <span
-                                    class="input-group-text border-2 border-dark rounded-start-3 font-monospace">Rp</span>
-                                <input type="number" id="selling_price" name="selling_price"
-                                    value="{{ $errors->tambahMenu->any() ? old('selling_price') : '' }}" min="0"
-                                    step="0.01"
-                                    class="form-control border-2 border-dark rounded-end-3 @error('selling_price', 'tambahMenu') is-invalid @enderror"
-                                    placeholder="Contoh: 80000">
-                            </div>
-                            @error('selling_price', 'tambahMenu')
-                                <div class="invalid-feedback d-block">{{ $message }}</div>
-                            @enderror
-                        </div>
-                    </div>
-
-                    {{-- body footer --}}
-                    <div class="modal-footer border-0 px-4 pb-4">
-                        <button type="button" class="btn btn-outline-dark border-2 rounded-3"
-                            data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-dark rounded-3 fw-semibold">Simpan Menu</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
 @endsection

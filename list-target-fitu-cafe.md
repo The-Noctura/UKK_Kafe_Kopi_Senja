@@ -12,7 +12,7 @@
     - [x] Read
 - [ ] Menu:
     - [x] Create
-    - [ ] update
+    - [x] update
     - [ ] read
     - [ ] soft delete
 - [x] Login akses

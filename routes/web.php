@@ -40,6 +40,7 @@ Route::middleware(['auth', 'role:manajer'])->prefix('manajer')->group(function (
   Route::get('/menu', [MenuController::class, 'index'])->name('manajer.menu');
   Route::get('/menu/tambah', [MenuController::class, 'create'])->name('manajer.menu.create');
   Route::post('/menu', [MenuController::class, 'store'])->name('manajer.menu.store');
+  Route::get('/menu/{menu}', [MenuController::class, 'show'])->name('manajer.menu.show');
   Route::get('/menu/{menu}/edit', [MenuController::class, 'edit'])->name('manajer.menu.edit');
   Route::put('/menu/{menu}', [MenuController::class, 'update'])->name('manajer.menu.update');
 

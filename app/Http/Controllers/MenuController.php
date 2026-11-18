@@ -74,4 +74,31 @@ class MenuController extends Controller
 
     return redirect()->route('manajer.menu')->with('success', 'Menu berhasil diperbarui');
   }
+
+  public function show(Menu $menu)
+  {
+    // muat resep -> detail -> bahan sekaligus, supaya tidak query berulang per baris
+    $menu->load('recipe.recipeDetails.ingredient');
+
+    $rows = collect();
+    $hpp = null;
+    $margin = null;
+
+    // HPP hanya bisa dihitung kalau menu punya resep
+    if ($menu->recipe) {
+      $rows = $menu->recipe->recipeDetails->map(fn($d) => [
+        'name' => $d->ingredient->ingredient_name,
+        'amount' => (float) $d->amount,
+        'unit' => $d->ingredient->unit,
+        'price' => (float) $d->ingredient->current_price,
+        // subtotal = takaran x harga per satuan dasar
+        'subtotal' => (float) $d->amount * (float) $d->ingredient->current_price,
+      ]);
+
+      $hpp = $rows->sum('subtotal');
+      $margin = (float) $menu->selling_price - $hpp;
+    }
+
+    return view('manajer.menu.show', compact('menu', 'rows', 'hpp', 'margin'));
+  }
 }
