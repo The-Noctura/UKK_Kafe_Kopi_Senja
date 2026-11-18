@@ -48,8 +48,8 @@
                         <td>
                             <div class="d-flex justify-content-center gap-2">
                                 {{-- detail --}}
-                                <button type="button" data-id="{{ $recipe->id }}"
-                                    class="btn btn-sm btn-outline-dark rounded-3 font-monospace text-uppercase">Detail</button>
+                                <a href="{{ route('manajer.recipe.show', $recipe) }}"
+                                    class="btn btn-sm btn-outline-dark rounded-3 font-monospace text-uppercase">Detail</a>
 
                                 {{-- edit --}}
                                 <a href="{{ route('manajer.recipe.edit', $recipe) }}"

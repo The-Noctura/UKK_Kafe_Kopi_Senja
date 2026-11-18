@@ -25,6 +25,16 @@ class RecipeController extends Controller
     return view('manajer.recipe.create', compact('ingredients'));
   }
 
+  // halaman detail resep: nama + daftar bahan dengan takarannya
+  // $recipe diambil otomatis dari {recipe} di URL (route model binding)
+  public function show(Recipe $recipe)
+  {
+    // muat detail beserta bahannya sekaligus, supaya tidak query berulang per baris
+    $recipe->load('recipeDetails.ingredient');
+
+    return view('manajer.recipe.show', compact('recipe'));
+  }
+
   public function store(Request $request)
   {
     $validated = $request->validate(array_merge(

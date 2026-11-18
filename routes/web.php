@@ -32,6 +32,7 @@ Route::middleware(['auth', 'role:manajer'])->prefix('manajer')->group(function (
   Route::get('/resep', [RecipeController::class, 'index'])->name('manajer.recipe');
   Route::get('/resep/tambah', [RecipeController::class, 'create'])->name('manajer.recipe.create');
   Route::post('/resep', [RecipeController::class, 'store'])->name('manajer.recipe.store');
+  Route::get('/resep/{recipe}', [RecipeController::class, 'show'])->name('manajer.recipe.show');
   Route::get('/resep/{recipe}/edit', [RecipeController::class, 'edit'])->name('manajer.recipe.edit');
   Route::put('/resep/{recipe}', [RecipeController::class, 'update'])->name('manajer.recipe.update');
 
