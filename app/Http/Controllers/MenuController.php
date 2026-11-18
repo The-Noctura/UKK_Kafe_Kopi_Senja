@@ -17,9 +17,8 @@ class MenuController extends Controller
     $totalMenuAktif = Menu::where('status', '=', 'Aktif')->count();
     $totalMenuTersedia = Menu::where('availability_status', '=', 'Tersedia')->count();
     $totalMenuTanpaResep = Menu::whereNull('recipe_id')->count();
-    $recipes = Recipe::select('id', 'recipe_name')->orderBy('recipe_name')->get();
 
-    return view('manajer.menu.index', compact('menuPaginate', 'totalMenu', 'totalMenuAktif', 'totalMenuTersedia', 'totalMenuTanpaResep', 'recipes'));
+    return view('manajer.menu', compact('menuPaginate', 'totalMenu', 'totalMenuAktif', 'totalMenuTersedia', 'totalMenuTanpaResep'));
   }
 
   public function create()
@@ -40,9 +39,16 @@ class MenuController extends Controller
       'selling_price' => 'required|numeric|decimal:0,2|min:0',
     ]);
 
+    // aturan status saat menu dibuat
     if (empty($validated['recipe_id'])) {
+      // tanpa resep: belum bisa dijual
       $validated['status'] = 'Nonaktif';
+    } else {
+      // berresep: langsung aktif
+      $validated['status'] = 'Aktif';
     }
+
+    $validated['availability_status'] = $this->availabilityFor($validated['recipe_id'] ?? null);
 
     Menu::create($validated);
 
@@ -69,6 +75,8 @@ class MenuController extends Controller
     if (empty($validated['recipe_id'])) {
       $validated['status'] = 'Nonaktif';
     }
+
+    $validated['availability_status'] = $this->availabilityFor($validated['recipe_id'] ?? null);
 
     $menu->update($validated);
 
@@ -115,5 +123,28 @@ class MenuController extends Controller
     $menu->update(['status' => $aktif ? 'Nonaktif' : 'Aktif']);
 
     return back()->with('success', 'Status menu berhasil diubah');
+  }
+
+  private function availabilityFor($recipeId): ?string
+  {
+    if (empty($recipeId)) {
+      return null;
+    }
+
+    $recipe = Recipe::with('recipeDetails.ingredient')->find($recipeId);
+
+    // every(): menu Tersedia hanya jika SEMUA bahan cukup untuk 1 porsi
+    $cukup = $recipe->recipeDetails->every(function ($recipeDetail) {
+      // stok bahan yang ada di gudang saat ini
+      $stok = (float) $recipeDetail->ingredient->stock;
+
+      // takaran bahan yang dibutuhkan untuk 1 porsi menu
+      $takaran = (float) $recipeDetail->amount;
+
+      // true = bahan ini cukup; false = kurang, dan every() langsung berhenti
+      return $stok >= $takaran;
+    });
+
+    return $cukup ? 'Tersedia' : 'Habis';
   }
 }
