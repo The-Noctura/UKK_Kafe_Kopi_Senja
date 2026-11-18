@@ -18,7 +18,7 @@ class MenuController extends Controller
     $totalMenuTersedia = Menu::where('availability_status', '=', 'Tersedia')->count();
     $totalMenuTanpaResep = Menu::whereNull('recipe_id')->count();
 
-    return view('manajer.menu', compact('menuPaginate', 'totalMenu', 'totalMenuAktif', 'totalMenuTersedia', 'totalMenuTanpaResep'));
+    return view('manajer.menu.index', compact('menuPaginate', 'totalMenu', 'totalMenuAktif', 'totalMenuTersedia', 'totalMenuTanpaResep'));
   }
 
   public function create()

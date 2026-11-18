@@ -10,11 +10,11 @@
     - [x] Create
     - [x] Update
     - [x] Read
-- [ ] Menu:
+- [x] Menu:
     - [x] Create
     - [x] update
-    - [ ] read
-    - [ ] soft delete
+    - [x] read
+    - [x] soft delete
 - [x] Login akses
 - [ ] Import CSV
 - [ ] Integrasi API
