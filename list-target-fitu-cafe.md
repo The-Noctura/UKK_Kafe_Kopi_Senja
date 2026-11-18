@@ -13,7 +13,7 @@
 - [ ] Menu:
     - [x] Create
     - [ ] update
-    - [x] read
+    - [ ] read
     - [ ] soft delete
 - [x] Login akses
 - [ ] Import CSV

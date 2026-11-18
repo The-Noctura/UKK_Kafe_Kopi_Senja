@@ -26,7 +26,7 @@ class RecipeController extends Controller
   public function store(Request $request)
   {
     $validated = $request->validateWithBag('tambahResep', [
-      'recipe_name'                => 'required|string|max:100',
+      'recipe_name'                => 'required|string|max:100|unique:recipes,recipe_name',
       'ingredients'                => 'required|array|min:1',
       'ingredients.*.ingredient_id' => 'required|exists:ingredients,id',
       'ingredients.*.amount'       => 'required|numeric|min:0.01',
