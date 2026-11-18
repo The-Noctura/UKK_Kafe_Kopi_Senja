@@ -6,9 +6,9 @@
     - [x] Create
     - [x] Update
     - [x] Read
-- [ ] Resep
+- [x] Resep
     - [x] Create
-    - [ ] Update
+    - [x] Update
     - [x] Read
 - [ ] Menu:
     - [x] Create
