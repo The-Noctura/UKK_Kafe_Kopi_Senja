@@ -11,6 +11,7 @@ class TransactionDetail extends Model
     'transaction_id',
     'menu_id',
     'menu_name',
+    'quantity',
     'price',
     'subtotal'
   ];

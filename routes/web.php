@@ -7,6 +7,7 @@ use App\Http\Controllers\MenuController;
 use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\KasirMenuController;
+use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login');
@@ -62,5 +63,9 @@ Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->group(function () {
   Route::get('/dashboard', fn() => view('kasir.dashboard'))->name('kasir.dashboard');
   // nama route tetap kasir.kasir_menu, jadi link di sidebar-kasir tidak perlu diubah
   Route::get('/kasir-menu', [KasirMenuController::class, 'index'])->name('kasir.kasir_menu');
+
+  // transaction
   Route::get('/transaction', fn() => view('kasir.transaction'))->name('kasir.transaction');
+  Route::get('/transaction/tambah', [TransactionController::class, 'create'])->name('kasir.transaction.create');
+  Route::post('/transaction', [TransactionController::class, 'store'])->name('kasir.transaction.store');
 });

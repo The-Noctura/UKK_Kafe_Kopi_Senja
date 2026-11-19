@@ -10,6 +10,7 @@ class Transaction extends Model
 {
   protected $fillable = [
     'customer_id',
+    'customer_name',
     'cashier_id',
     'transaction_date',
     'table_number',
