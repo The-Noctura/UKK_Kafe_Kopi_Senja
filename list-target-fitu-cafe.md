@@ -20,7 +20,7 @@
     - [x] Read
     - [x] Read detail
 - [x] Login akses
-- [ ] Import CSV
+- [x] Import CSV
 - [x] Integrasi API
 
 ## Yang difokuskan untuk besok
