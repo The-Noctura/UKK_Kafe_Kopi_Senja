@@ -15,9 +15,13 @@
     - [x] update
     - [x] read
     - [x] soft delete
+- [ ] Stock:
+    - [ ] Create
+    - [ ] Read
+    - [ ] Read detail
 - [x] Login akses
 - [ ] Import CSV
-- [ ] Integrasi API
+- [x] Integrasi API
 
 ## Yang difokuskan untuk besok
 

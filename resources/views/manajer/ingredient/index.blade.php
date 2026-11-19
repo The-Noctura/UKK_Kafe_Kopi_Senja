@@ -133,7 +133,6 @@
                                 <span class="text-secondary small">{{ $ingredient->unit }}</span>
                             @endif
                         </td>
-
                         {{-- tanggal harga terakhir diperbarui (dari supplier lewat sinkronisasi) --}}
                         <td class="font-monospace small text-secondary">
                             @if ($ingredient->price_updated_at === null)
