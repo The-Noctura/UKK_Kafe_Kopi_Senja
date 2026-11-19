@@ -94,16 +94,31 @@ class MenuController extends Controller
 
     // HPP hanya bisa dihitung kalau menu punya resep
     if ($menu->recipe) {
-      $rows = $menu->recipe->recipeDetails->map(fn($d) => [
-        'name' => $d->ingredient->ingredient_name,
-        'amount' => (float) $d->amount,
-        'unit' => $d->ingredient->unit,
-        'price' => (float) $d->ingredient->current_price,
-        // subtotal = takaran x harga per satuan dasar
-        'subtotal' => (float) $d->amount * (float) $d->ingredient->current_price,
-      ]);
+      $rows = $menu->recipe->recipeDetails->map(function ($recipeDetail) {
+        // bahan yang dipakai di baris resep ini
+        $ingredient = $recipeDetail->ingredient;
 
+        // takaran bahan untuk 1 porsi menu
+        $takaran = (float) $recipeDetail->amount;
+
+        // harga bahan per satuan dasar (per g, per ml, atau per pcs).
+        // kolomnya decimal di database sehingga terbaca string, jadi diubah ke angka
+        $harga = (float) $ingredient->current_price;
+
+        return [
+          'name' => $ingredient->ingredient_name,
+          'amount' => $takaran,
+          'unit' => $ingredient->unit,
+          'price' => $harga,
+          // subtotal = takaran x harga per satuan dasar
+          'subtotal' => $takaran * $harga,
+        ];
+      });
+
+      // HPP = jumlah semua subtotal
       $hpp = $rows->sum('subtotal');
+
+      // margin = harga jual - HPP
       $margin = (float) $menu->selling_price - $hpp;
     }
 

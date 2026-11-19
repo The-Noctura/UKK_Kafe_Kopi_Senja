@@ -9,7 +9,6 @@ class Recipe extends Model
 {
   protected $fillable = [
     'recipe_name',
-    'status'
   ];
 
   public function recipeDetails(): HasMany
