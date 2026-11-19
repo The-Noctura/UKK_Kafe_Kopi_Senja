@@ -17,6 +17,12 @@ class Ingredient extends Model
     'price_updated_at'
   ];
 
+  // price_updated_at dibaca sebagai objek tanggal (Carbon), bukan string,
+  // supaya di view bisa langsung dipanggil ->translatedFormat()
+  protected $casts = [
+    'price_updated_at' => 'datetime',
+  ];
+
   public function recipeDetails(): HasMany
   {
     return $this->hasMany(RecipeDetail::class);
@@ -29,11 +35,11 @@ class Ingredient extends Model
 
   protected function qty(): Attribute
   {
-    return Attribute::get(fn() => str_replace('.', '.', (float) $this->stock));
+    return Attribute::get(fn() => str_replace('.', ',', (float) $this->stock));
   }
 
   protected function minQty(): Attribute
   {
-    return Attribute::get(fn() => str_replace('.', '.', (float) $this->min_stock));
+    return Attribute::get(fn() => str_replace('.', ',', (float) $this->min_stock));
   }
 }

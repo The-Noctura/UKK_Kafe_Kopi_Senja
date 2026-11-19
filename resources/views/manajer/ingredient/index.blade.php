@@ -46,7 +46,7 @@
             <div class="card border border-2 border-dark rounded-3 h-100">
                 <div class="card-body p-2">
                     <div class="d-flex justify-content-between align-items-center border-bottom p-1 mb-2">
-                        <span class="font-monoscpace text-uppercse small">
+                        <span class="font-monosspace text-uppercase small">
                             <span class="d-inline-block bg-warning rounded-circle p-1 me-1"></span>Stok Menipis
                         </span>
                         <i class="bi bi-exclamation-triangle text-warning emphasis"></i>
@@ -97,7 +97,7 @@
                             @if ($menipis)
                                 <span
                                     class="badge rounded-pill bg-warning-subtle text-warning-emphasis border border-warning font-monospace ms-1">
-                                    <i class="bi i-circle-fill small me-1"></i>Menipis
+                                    <i class="bi bi-circle-fill small me-1"></i>Menipis
                                 </span>
                             @else
                                 <span
@@ -117,19 +117,32 @@
                         </td>
 
                         {{-- stock_minimum --}}
-                        <td class="text-end font-monospaace text-secondary">
+                        <td class="text-end font-monospace text-secondary">
                             {{ $ingredient->minQty }} {{ $ingredient->unit }}
                         </td>
 
                         {{-- harga per satuan --}}
                         <td class="text-end font-monospace">
-                            <span class="fw-bold">Rp {{ number_format($ingredient->current_price, 0, ',', '.') }}</span>
-                            <span class="text-secondary small">{{ $ingredient->unit }}</span>
+                            @if ($ingredient->current_price === null)
+                                {{-- harga belum pernah diisi: tampilkan strip, bukan "Rp 0" --}}
+                                <span class="text-secondary">-</span>
+                            @else
+                                {{-- 2 desimal supaya angka di layar sama persis dengan yang tersimpan di database --}}
+                                <span class="fw-bold">Rp
+                                    {{ number_format($ingredient->current_price, 2, ',', '.') }}</span>
+                                <span class="text-secondary small">{{ $ingredient->unit }}</span>
+                            @endif
                         </td>
 
-                        {{-- tanggal update --}}
-                        <td class="font-monopsace small text-secondary">
-                            {{ $ingredient->updated_at->translatedFormat('d M Y, H:i') }}
+                        {{-- tanggal harga terakhir diperbarui (dari supplier lewat sinkronisasi) --}}
+                        <td class="font-monospace small text-secondary">
+                            @if ($ingredient->price_updated_at === null)
+                                {{-- bahan ini belum pernah disinkronkan, nilainya NULL --}}
+                                -
+                            @else
+                                {{-- jam selalu 00:00 karena yang disimpan hanya tanggal dari supplier, jadi cukup tampilkan tanggalnya --}}
+                                {{ $ingredient->price_updated_at->translatedFormat('d M Y') }}
+                            @endif
                         </td>
 
                         {{-- tombol Aksi --}}
@@ -147,7 +160,7 @@
     </div>
 
     {{-- pagination --}}
-    <div class="bg-body-secondary border border-top-0 border-dark px-3 py-2 d-flex justify content-end">
+    <div class="bg-body-secondary border border-top-0 border-dark px-3 py-2 d-flex justify-content-end">
         {{ $ingredientPaginate->links('pagination::bootstrap-5') }}
     </div>
 
