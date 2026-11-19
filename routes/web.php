@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\IngredientController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\RecipeController;
+use App\Http\Controllers\StockController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login');
@@ -46,7 +47,11 @@ Route::middleware(['auth', 'role:manajer'])->prefix('manajer')->group(function (
   Route::patch('/menu/{menu}/status', [MenuController::class, 'toggleStatus'])->name('manajer.menu.status');
 
   // stock
-  Route::get('/stock', fn() => view('manajer.stock'))->name('manajer.stock');
+  // stok masuk (tidak ada edit & hapus, hanya catat dan lihat)
+  Route::get('/stok', [StockController::class, 'index'])->name('manajer.stock');
+  Route::get('/stok/tambah', [StockController::class, 'create'])->name('manajer.stock.create');
+  Route::post('/stok', [StockController::class, 'store'])->name('manajer.stock.store');
+  Route::get('/stok/{stockInLog}', [StockController::class, 'show'])->name('manajer.stock.show');
 
   // laporan
   Route::get('/laporan', fn() => view('manajer.report'))->name('manajer.report');
