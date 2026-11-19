@@ -58,11 +58,16 @@ class RecipeController extends Controller
   {
     $ingredients = Ingredient::orderBy('ingredient_name')->get();
 
-    // baris awal form: dari old() jika validasi sebelumnya gagal, kalau tidak dari database
-    $rows = old('ingredients', $recipe->recipeDetails->map(fn($d) => [
-      'ingredient_id' => $d->ingredient_id,
-      'amount' => (float) $d->amount,
-    ])->all());
+    // baris awal dari database: satu baris form per detail resep
+    $rowsFromDatabase = $recipe->recipeDetails->map(function ($recipeDetail) {
+      return [
+        'ingredient_id' => $recipeDetail->ingredient_id,
+        'amount' => (float) $recipeDetail->amount,
+      ];
+    })->all();
+
+    // old() dipakai jika validasi sebelumnya gagal, kalau tidak pakai data dari database
+    $rows = old('ingredients', $rowsFromDatabase);
 
     return view('manajer.recipe.edit', compact('recipe', 'ingredients', 'rows'));
   }
