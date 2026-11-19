@@ -13,7 +13,8 @@ class StockDetail extends Model
     'quantity'
   ];
 
-  public function stockInLogs(): BelongsTo
+  // satu detail milik satu log stok masuk (nama tunggal, sesuai artinya)
+  public function stockInLog(): BelongsTo
   {
     return $this->belongsTo(StockInLog::class);
   }
