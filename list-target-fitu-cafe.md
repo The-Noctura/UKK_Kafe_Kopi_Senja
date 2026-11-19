@@ -15,10 +15,10 @@
     - [x] update
     - [x] read
     - [x] soft delete
-- [ ] Stock:
-    - [ ] Create
-    - [ ] Read
-    - [ ] Read detail
+- [x] Stock:
+    - [x] Create
+    - [x] Read
+    - [x] Read detail
 - [x] Login akses
 - [ ] Import CSV
 - [x] Integrasi API
