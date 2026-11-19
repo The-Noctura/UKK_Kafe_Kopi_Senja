@@ -6,6 +6,7 @@ use App\Http\Controllers\IngredientController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\StockController;
+use App\Http\Controllers\KasirMenuController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login');
@@ -59,6 +60,7 @@ Route::middleware(['auth', 'role:manajer'])->prefix('manajer')->group(function (
 
 Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->group(function () {
   Route::get('/dashboard', fn() => view('kasir.dashboard'))->name('kasir.dashboard');
-  Route::get('/kasir-menu', fn() => view('kasir.kasir_menu'))->name('kasir.kasir_menu');
+  // nama route tetap kasir.kasir_menu, jadi link di sidebar-kasir tidak perlu diubah
+  Route::get('/kasir-menu', [KasirMenuController::class, 'index'])->name('kasir.kasir_menu');
   Route::get('/transaction', fn() => view('kasir.transaction'))->name('kasir.transaction');
 });
