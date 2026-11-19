@@ -7,13 +7,13 @@
         {{-- kolon kiri: logo + sidebar (tetap) --}}
         <div class="col-2 d-flex flex-column border-end border-dark">
             {{-- header sidebar --}}
-            <div class="d-flex align-items-center gap-2 p-3 border-bottoom border-dark">
+            <div class="d-flex align-items-center gap-2 p-3 border-bottom border-dark">
                 <span class="border border-2 border-dark rounded-3 px-2 py-1">
                     {{-- nanti di ganti --}}
                     <i class="bi bi-cup-hot"></i>
                 </span>
                 <div class="fw-bold lh-1">Kopi Senja</div>
-                <div class="font-monospace- text-uppercase text-secondary small">
+                <div class="font-monospace text-uppercase text-secondary small">
                     Portal {{ auth()->user()->role }}
                 </div>
             </div>
