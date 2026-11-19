@@ -11,7 +11,6 @@ class Menu extends Model
   protected $fillable = [
     'recipe_id',
     'menu_name',
-    'menu_image',
     'kategori',
     'selling_price',
     'status',
