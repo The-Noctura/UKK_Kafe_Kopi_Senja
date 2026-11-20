@@ -28,7 +28,7 @@
                 <tr>
                     <th>No. Pesanan</th>
                     <th>Jam</th>
-                    <th>Nama Pemesan</th>
+                    <th class="text-center">Meja</th>
                     <th class="text-end">Total</th>
                     <th class="text-center">Pembayaran</th>
                     <th class="text-center">Status</th>
@@ -46,7 +46,8 @@
                         {{-- tanggalnya sudah ada di filter, jadi baris cukup menampilkan jam --}}
                         <td class="font-monospace text-secondary">{{ $transaction->transaction_date->format('H.i') }}</td>
 
-                        <td><span class="fw-semibold">{{ $transaction->customer_name }}</span></td>
+                        {{-- pesanan lama dibuat sebelum ada nomor meja, jadi kosongnya ditampilkan sebagai "-" --}}
+                        <td class="text-center font-monospace">{{ $transaction->table_number ?? '-' }}</td>
 
                         {{-- 3 desimal lalu nol di belakang dibuang, jadi total tampil persis seperti tersimpan --}}
                         <td class="text-end font-monospace">

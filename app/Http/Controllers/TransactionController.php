@@ -73,7 +73,7 @@ class TransactionController extends Controller
   public function store(Request $request)
   {
     $dataValid = $request->validate([
-      'customer_name' => 'required|string|max:100',
+      'table_number' => 'required|integer|between:1,10',
       'payment_method' => 'required|in:Tunai,Qris',
       'menus' => 'required|array|min:1',
       // distinct: menu yang sama tidak boleh muncul di dua baris
@@ -328,7 +328,7 @@ class TransactionController extends Controller
   {
     // data dari form + data yang diisi server, digabung dengan empat angka biaya
     $pesanan = Transaction::create(array_merge([
-      'customer_name' => $dataValid['customer_name'],
+      'table_number' => $dataValid['table_number'],
       'cashier_id' => $idKasir,
       'transaction_date' => now(),
       'payment_method' => $dataValid['payment_method'],
@@ -382,7 +382,8 @@ class TransactionController extends Controller
   private function messages(): array
   {
     return [
-      'customer_name.required' => 'Isi nama pemesan.',
+      'table_number.required' => 'Pilih nomor meja.',
+      'table_number.between' => 'Nomor meja harus antara 1 sampai 10.',
       'payment_method.required' => 'Pilih metode pembayaran.',
       'payment_method.in' => 'Metode pembayaran tidak dikenal.',
       'menus.required' => 'Tambahkan minimal satu menu.',

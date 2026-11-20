@@ -38,8 +38,8 @@
                 <div class="fs-5 fw-semibold">{{ $transaction->transaction_date->translatedFormat('j F Y, H.i') }}</div>
             </div>
             <div>
-                <div class="font-monospace text-uppercase text-secondary small">Nama Pemesan</div>
-                <div class="fs-5 fw-semibold">{{ $transaction->customer_name }}</div>
+                <div class="font-monospace text-uppercase text-secondary small">Meja</div>
+                <div class="fs-5 fw-semibold">{{ $transaction->table_number ?? '-' }}</div>
             </div>
         </div>
         {{-- satu tabel: tbody = rincian menu, tfoot = rangkuman biaya dan metode bayar --}}

@@ -29,13 +29,20 @@
             <form action="{{ route('kasir.transaction.store') }}" method="POST">
                 @csrf
 
-                {{-- nama pemesan --}}
+                {{-- nomor meja: dropdown 1-10 --}}
                 <div class="mb-4">
-                    <label for="customer_name" class="form-label font-monospace fw-semibold small">Nama Pemesan</label>
-                    <input type="text" name="customer_name" id="customer_name" value="{{ old('customer_name') }}"
-                        class="form-control form-control-lg border-2 border-dark rounded-3 @error('customer_name') is-invalid @enderror"
-                        placeholder="Contoh: Budi" required>
-                    @error('customer_name')
+                    <label for="table_number" class="form-label font-monospace fw-semibold small">Nomor Meja</label>
+                    <select name="table_number" id="table_number"
+                        class="form-select form-select-lg border-2 border-dark rounded-3 @error('table_number') is-invalid @enderror"
+                        required>
+                        {{-- disabled + selected: kasir harus memilih sendiri, tidak ada meja yang terpilih otomatis --}}
+                        <option value="" disabled @selected(!old('table_number'))>Pilih Meja</option>
+                        @foreach (range(1, 10) as $nomorMeja)
+                            <option value="{{ $nomorMeja }}" @selected(old('table_number') == $nomorMeja)>Meja {{ $nomorMeja }}
+                            </option>
+                        @endforeach
+                    </select>
+                    @error('table_number')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
