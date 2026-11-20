@@ -66,5 +66,9 @@ Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->group(function () {
   // transaction
   Route::get('/pesanan', [TransactionController::class, 'index'])->name('kasir.transaction');
   Route::get('/pesanan/tambah', [TransactionController::class, 'create'])->name('kasir.transaction.create');
+  Route::get('/pesanan/{transaction}', [TransactionController::class, 'show'])->name('kasir.transaction.show');
+  // aksi yang mengubah data memakai PATCH, bukan link GET
+  Route::patch('/pesanan/{transaction}/status', [TransactionController::class, 'ubahStatus'])->name('kasir.transaction.status');
+  Route::patch('/pesanan/{transaction}/batal', [TransactionController::class, 'batalkan'])->name('kasir.transaction.cancel');
   Route::post('/pesanan', [TransactionController::class, 'store'])->name('kasir.transaction.store');
 });

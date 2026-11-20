@@ -32,6 +32,7 @@
                     <th class="text-end">Total</th>
                     <th class="text-center">Pembayaran</th>
                     <th class="text-center">Status</th>
+                    <th class="text-center">Aksi</th>
                 </tr>
             </thead>
 
@@ -51,11 +52,11 @@
                         <td class="text-end font-monospace">
                             <span class="fw-bold">Rp
                                 {{ rtrim(rtrim(number_format($transaction->total, 3, ',', '.'), '0'), ',') }}</span>
-                        </td>>
+                        </td>
 
                         <td class="text-center"><span class="font-monospace">{{ $transaction->payment_method }}</span></td>
 
-                        {{-- warna badge mengikuti status: Baru (biru), Diproses (kuning), selain itu Selesai (hijau) --}}
+                        {{-- warna badge mengikuti status: Baru (biru), Diproses (kuning), Selesai (hijau), selain itu Dibatalkan (merah) --}}
                         <td class="text-center">
                             @if ($transaction->status === 'Baru')
                                 <span
@@ -63,16 +64,58 @@
                             @elseif ($transaction->status === 'Diproses')
                                 <span
                                     class="badge rounded-pill bg-warning-subtle text-warning-emphasis border border-warning font-monospace">Diproses</span>
+                            @elseif ($transaction->status === 'Selesai')
+                                <span
+                                    class="badge rounded-pill bg-success-subtle text-success-emphasis border border-success font-monospace">Selesai</span>
                             @else
                                 <span
-                                    class="badge rounded-pill bg-success-subtle text-success-emphasis border border-success font-monospace">{{ $transaction->status }}</span>
+                                    class="badge rounded-pill bg-danger-subtle text-danger-emphasis border border-danger font-monospace">Dibatalkan</span>
                             @endif
+                        </td>
+
+                        {{-- tombol aksi: Struk selalu ada, tombol lainnya mengikuti status pesanan --}}
+                        <td>
+                            <div class="d-flex justify-content-center gap-2">
+                                <a href="{{ route('kasir.transaction.show', $transaction) }}"
+                                    class="btn btn-sm btn-outline-dark rounded-3 font-monospace text-uppercase">Struk</a>
+
+                                @if ($transaction->status === 'Baru')
+                                    {{-- Baru: boleh diproses, atau dibatalkan --}}
+                                    <form method="POST" action="{{ route('kasir.transaction.status', $transaction) }}">
+                                        @csrf
+                                        @method('PATCH')
+                                        {{-- status tujuan dikirim lewat input tersembunyi, bukan "maju satu langkah" --}}
+                                        <input type="hidden" name="status" value="Diproses">
+                                        <button type="submit"
+                                            class="btn btn-sm btn-outline-dark rounded-3 font-monospace text-uppercase">Proses</button>
+                                    </form>
+
+                                    {{-- confirm() = jendela konfirmasi bawaan browser; Batal berarti form tidak terkirim --}}
+                                    <form method="POST" action="{{ route('kasir.transaction.cancel', $transaction) }}"
+                                        onsubmit="return confirm('Batalkan pesanan ini? Stok bahan akan dikembalikan.')">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit"
+                                            class="btn btn-sm btn-outline-danger rounded-3 font-monospace text-uppercase">Batalkan</button>
+                                    </form>
+                                @elseif ($transaction->status === 'Diproses')
+                                    {{-- Diproses: hanya boleh diselesaikan --}}
+                                    <form method="POST" action="{{ route('kasir.transaction.status', $transaction) }}">
+                                        @csrf
+                                        @method('PATCH')
+                                        <input type="hidden" name="status" value="Selesai">
+                                        <button type="submit"
+                                            class="btn btn-sm btn-outline-success rounded-3 font-monospace text-uppercase">Selesai</button>
+                                    </form>
+                                @endif
+                                {{-- Selesai dan Dibatalkan: hanya tombol Struk --}}
+                            </div>
                         </td>
                     </tr>
                 @empty
-                    {{-- colspan 6 = sel ini melebar menutupi keenam kolom --}}
+                    {{-- colspan 7 = sel ini melebar menutupi ketujuh kolom --}}
                     <tr>
-                        <td colspan="6" class="text-center text-secondary py-4">Belum ada pesanan pada tanggal ini.</td>
+                        <td colspan="7" class="text-center text-secondary py-4">Belum ada pesanan pada tanggal ini.</td>
                     </tr>
                 @endforelse
             </tbody>

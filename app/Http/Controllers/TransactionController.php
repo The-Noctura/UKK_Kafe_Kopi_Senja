@@ -14,6 +14,12 @@ class TransactionController extends Controller
   // tarif biaya tambahan; ubah di sini kalau aturannya berubah
   private const SERVICE_RATE = 0.05;
   private const TAX_RATE = 0.10;
+  // urutan status yang boleh: kunci = status sekarang, nilai = satu-satunya status tujuan yang diizinkan
+  // Selesai dan Dibatalkan tidak ada di sini karena tidak bisa berubah lagi
+  private const ALUR_STATUS = [
+    'Baru' => 'Diproses',
+    'Diproses' => 'Selesai',
+  ];
 
   // halaman daftar pesanan: menampilkan pesanan pada satu tanggal (nilai awal hari ini)
   public function index(Request $request)
@@ -39,6 +45,16 @@ class TransactionController extends Controller
       'pesanan' => $pesanan,
       'tanggalDipilih' => $tanggalDipilih,
     ]);
+  }
+
+  // halaman struk satu pesanan
+  // $transaction diambil otomatis dari {transaction} di URL (route model binding)
+  public function show(Transaction $transaction)
+  {
+    // muat semua baris detailnya sekaligus, supaya tidak query berulang per baris
+    $transaction->load('transactionDetails');
+
+    return view('kasir.transaction.show', compact('transaction'));
   }
 
   // halaman form buat pesanan
@@ -124,6 +140,87 @@ class TransactionController extends Controller
     }
 
     return redirect()->route('kasir.transaction')->with('success', 'Pesanan berhasil dibuat');
+  }
+
+  // ubah status satu langkah ke depan: Baru -> Diproses -> Selesai
+  public function ubahStatus(Request $request, Transaction $transaction)
+  {
+    // tombol hanya mengirim status tujuan; Baru dan Dibatalkan tidak pernah jadi tujuan di sini
+    $dataValid = $request->validate([
+      'status' => 'required|in:Diproses,Selesai',
+    ]);
+
+    $statusTujuan = $dataValid['status'];
+
+    // transaksi + kunci: pesanan dibaca ulang dari database, jadi dua kasir yang menekan tombol
+    // bersamaan tidak saling menimpa, dan halaman yang sudah basi tidak bisa meloncatkan status
+    $pesanGagal = DB::transaction(function () use ($transaction, $statusTujuan) {
+      $pesananTerkini = Transaction::lockForUpdate()->find($transaction->id);
+
+      // status yang boleh dituju dari status sekarang (null kalau sudah Selesai atau Dibatalkan)
+      $statusBerikutnya = self::ALUR_STATUS[$pesananTerkini->status] ?? null;
+
+      if ($statusBerikutnya !== $statusTujuan) {
+        return 'Status tidak bisa diubah dari ' . $pesananTerkini->status . ' ke ' . $statusTujuan
+          . '. Urutannya Baru, Diproses, lalu Selesai.';
+      }
+
+      $pesananTerkini->update(['status' => $statusTujuan]);
+
+      return null;
+    });
+
+    if ($pesanGagal !== null) {
+      return back()->with('error', $pesanGagal);
+    }
+
+    return back()->with('success', 'Status pesanan berhasil diubah');
+  }
+
+  // batalkan pesanan yang masih Baru dan kembalikan bahan yang dulu dipotong
+  public function batalkan(Transaction $transaction)
+  {
+    $pesanGagal = DB::transaction(function () use ($transaction) {
+      // baca ulang pesanan dengan kunci, supaya status yang dicek adalah yang terbaru
+      $pesananTerkini = Transaction::lockForUpdate()->find($transaction->id);
+
+      // sudah Diproses, Selesai, atau Dibatalkan: tidak boleh dibatalkan
+      if ($pesananTerkini->status !== 'Baru') {
+        return 'Pesanan hanya bisa dibatalkan selama berstatus Baru.';
+      }
+
+      // catatan bahan yang dipotong saat pesanan dibuat: angka inilah yang dikembalikan,
+      // bukan hitungan ulang dari resep (resep mungkin sudah diedit sejak itu)
+      $catatanBahan = $pesananTerkini->transactionIngredients;
+      $daftarIdBahan = $catatanBahan->pluck('ingredient_id');
+
+      // kunci bahan dengan urutan id yang sama seperti store(), mencegah dua proses saling menunggu
+      $daftarBahan = Ingredient::whereIn('id', $daftarIdBahan)
+        ->orderBy('id')
+        ->lockForUpdate()
+        ->get()
+        ->keyBy('id');
+
+      foreach ($catatanBahan as $catatan) {
+        $bahan = $daftarBahan->get($catatan->ingredient_id);
+
+        // tambah stok sebesar yang dulu dipotong
+        $bahan->increment('stock', (float) $catatan->quantity);
+      }
+
+      // stok naik, jadi menu yang tadinya Habis bisa kembali Tersedia
+      $this->hitungUlangKetersediaan($daftarIdBahan);
+
+      $pesananTerkini->update(['status' => 'Dibatalkan']);
+
+      return null;
+    });
+
+    if ($pesanGagal !== null) {
+      return back()->with('error', $pesanGagal);
+    }
+
+    return back()->with('success', 'Pesanan dibatalkan dan stok bahan dikembalikan');
   }
 
   // tahap 1: dari isian form ke baris detail, subtotal, dan kebutuhan bahan.
@@ -225,24 +322,41 @@ class TransactionController extends Controller
     // transaction_id terisi otomatis lewat relasi
     $pesanan->transactionDetails()->createMany($rincian['barisDetail']);
 
-    // potong stok tiap bahan sebesar total kebutuhannya
     foreach ($daftarBahan as $bahan) {
-      $bahan->decrement('stock', round($rincian['kebutuhanPerBahan'][$bahan->id], 3));
+      // jumlah yang dipotong dari bahan ini; dipakai dua kali, jadi dihitung sekali
+      $jumlahDipotong = round($rincian['kebutuhanPerBahan'][$bahan->id], 3);
+
+      // potong stok
+      $bahan->decrement('stock', $jumlahDipotong);
+
+      // catat yang dipotong, supaya pembatalan nanti mengembalikan angka yang persis sama
+      $pesanan->transactionIngredients()->create([
+        'ingredient_id' => $bahan->id,
+        'quantity' => $jumlahDipotong,
+      ]);
     }
 
-    // semua menu yang resepnya memakai bahan tadi; dimuat SETELAH stok terpotong, jadi stoknya sudah baru
+    // stok sudah terpotong, jadi ketersediaan menu yang memakai bahan ini dihitung ulang
+    $this->hitungUlangKetersediaan($daftarBahan->pluck('id'));
+  }
+
+  // hitung ulang ketersediaan semua menu yang resepnya memakai salah satu bahan di $daftarIdBahan.
+  // dipanggil setiap kali stok berubah: saat pesanan dibuat (stok turun) dan saat dibatalkan (stok naik)
+  private function hitungUlangKetersediaan($daftarIdBahan): void
+  {
     $daftarMenuTerdampak = Menu::whereNotNull('recipe_id')
-      ->whereHas('recipe.recipeDetails', function ($kueri) use ($daftarBahan) {
-        $kueri->whereIn('ingredient_id', $daftarBahan->pluck('id'));
+      ->whereHas('recipe.recipeDetails', function ($kueri) use ($daftarIdBahan) {
+        $kueri->whereIn('ingredient_id', $daftarIdBahan);
       })
       ->with('recipe.recipeDetails.ingredient')
       ->get();
 
-    // hitung ulang ketersediaan tiap menu dengan aturan yang sama seperti saat menu disimpan
+    // aturan yang sama seperti saat menu disimpan, satu salinan di Recipe::availabilityStatus()
     foreach ($daftarMenuTerdampak as $menuTerdampak) {
       $menuTerdampak->update(['availability_status' => $menuTerdampak->recipe->availabilityStatus()]);
     }
   }
+
   // angka takaran apa adanya: 3 desimal lalu nol di belakang dibuang (450.000 -> "450", 0.5 -> "0,5")
   private function formatAmount(float $value): string
   {

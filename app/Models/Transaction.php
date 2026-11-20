@@ -42,4 +42,10 @@ class Transaction extends Model
   {
     return $this->hasMany(TransactionDetail::class);
   }
+
+  // catatan bahan yang dipotong saat pesanan ini dibuat; dibaca saat pembatalan
+  public function transactionIngredients(): HasMany
+  {
+    return $this->hasMany(TransactionIngredient::class);
+  }
 }
