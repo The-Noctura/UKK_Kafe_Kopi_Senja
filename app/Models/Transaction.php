@@ -22,14 +22,20 @@ class Transaction extends Model
     'status'
   ];
 
+  // transaction_date dibaca sebagai objek tanggal (Carbon), supaya di view bisa dipanggil ->format()
+  protected $casts = [
+    'transaction_date' => 'datetime',
+  ];
+
   public function cashier(): BelongsTo
   {
-    return $this->belongsTo(User::class, 'cashier');
+    // argumen kedua adalah nama kolom foreign key di tabel transactions
+    return $this->belongsTo(User::class, 'cashier_id');
   }
 
   public function customer(): BelongsTo
   {
-    return $this->belongsTo(User::class, 'customer');
+    return $this->belongsTo(User::class, 'customer_id');
   }
 
   public function transactionDetails(): HasMany

@@ -48,7 +48,6 @@ Route::middleware(['auth', 'role:manajer'])->prefix('manajer')->group(function (
   Route::put('/menu/{menu}', [MenuController::class, 'update'])->name('manajer.menu.update');
   Route::patch('/menu/{menu}/status', [MenuController::class, 'toggleStatus'])->name('manajer.menu.status');
 
-  // stock
   // stok masuk (tidak ada edit & hapus, hanya catat dan lihat)
   Route::get('/stok', [StockController::class, 'index'])->name('manajer.stock');
   Route::get('/stok/tambah', [StockController::class, 'create'])->name('manajer.stock.create');
@@ -65,7 +64,7 @@ Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->group(function () {
   Route::get('/kasir-menu', [KasirMenuController::class, 'index'])->name('kasir.kasir_menu');
 
   // transaction
-  Route::get('/transaction', fn() => view('kasir.transaction'))->name('kasir.transaction');
-  Route::get('/transaction/tambah', [TransactionController::class, 'create'])->name('kasir.transaction.create');
-  Route::post('/transaction', [TransactionController::class, 'store'])->name('kasir.transaction.store');
+  Route::get('/pesanan', [TransactionController::class, 'index'])->name('kasir.transaction');
+  Route::get('/pesanan/tambah', [TransactionController::class, 'create'])->name('kasir.transaction.create');
+  Route::post('/pesanan', [TransactionController::class, 'store'])->name('kasir.transaction.store');
 });
