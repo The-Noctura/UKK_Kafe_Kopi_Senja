@@ -13,7 +13,8 @@ class User extends Authenticatable
   /** @use HasFactory<UserFactory> */
   use HasFactory, Notifiable;
 
-  protected $fillable = ['username', 'nomor_telepon', 'password'];
+  // must_change_password ikut di sini supaya bisa diisi lewat update()
+  protected $fillable = ['username', 'nomor_telepon', 'password', 'must_change_password'];
 
   protected $hidden = ['password', 'remember token'];
 
@@ -27,6 +28,8 @@ class User extends Authenticatable
     return [
       'email_verified_at' => 'datetime',
       'password' => 'hashed',
+      // kolom boolean terbaca sebagai true/false, bukan 1/0
+      'must_change_password' => 'boolean',
     ];
   }
 
