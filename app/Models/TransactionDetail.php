@@ -13,6 +13,8 @@ class TransactionDetail extends Model
     'menu_name',
     'quantity',
     'price',
+    'hpp',
+    'hpp_lengkap',
     'subtotal'
   ];
 

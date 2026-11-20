@@ -47,8 +47,8 @@ class AuthController extends Controller
   private function redirectByRole($user)
   {
     return match ($user->role) {
-      'manajer' => redirect()->route('manajer.dashboard'),
-      'kasir' => redirect()->route('kasir.dashboard')
+      'manajer' => redirect()->route('manajer.menu'),
+      'kasir' => redirect()->route('kasir.transaction')
     };
   }
 

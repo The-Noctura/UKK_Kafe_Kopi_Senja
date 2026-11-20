@@ -3,10 +3,6 @@
 <nav class="nav flex-column gap-1">
     {{-- kumpulan link sidebar --}}
     {{-- setiap icon akan diganti asset yang seharusnya --}}
-    <a href="{{ route('manajer.dashboard') }}"
-        class="nav-link rounded-3 {{ request()->routeIs('manajer.dashboard') ? 'bg-dark text-white' : 'text-dark' }}">
-        <i class="bi bi-grid me-2"></i>Beranda
-    </a>
     <a href="{{ route('manajer.menu') }}"
         class="nav-link rounded-3 {{ request()->routeIs('manajer.menu') ? 'bg-dark text-white' : 'text-dark' }}"><i
             class="bi bi-cup-hot me-2"></i>Menu</a>
