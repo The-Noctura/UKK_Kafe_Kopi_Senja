@@ -25,12 +25,22 @@ class UserSeeder extends Seeder
         'nomor_telepon' => '081234567892',
         'password' => 'password123',
       ],
+      [
+        'role' => 'pelanggan',
+        'nomor_telepon' => '081234567893',
+        'password' => 'password123',
+      ],
     ];
 
     foreach ($users as $userData) {
+      $identity = isset($userData['username'])
+        ? ['username' => $userData['username']]
+        : ['nomor_telepon' => $userData['nomor_telepon']];
+
       $user = User::updateOrCreate(
-        ['username' => $userData['username']],
+        $identity,
         [
+          'username' => $userData['username'] ?? null,
           'nomor_telepon' => $userData['nomor_telepon'],
           'password' => $userData['password'],
         ],
