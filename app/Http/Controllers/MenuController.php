@@ -146,20 +146,9 @@ class MenuController extends Controller
       return null;
     }
 
+    // muat resep beserta bahannya sekaligus, lalu serahkan perhitungannya ke model Recipe
     $recipe = Recipe::with('recipeDetails.ingredient')->find($recipeId);
 
-    // every(): menu Tersedia hanya jika SEMUA bahan cukup untuk 1 porsi
-    $cukup = $recipe->recipeDetails->every(function ($recipeDetail) {
-      // stok bahan yang ada di gudang saat ini
-      $stok = (float) $recipeDetail->ingredient->stock;
-
-      // takaran bahan yang dibutuhkan untuk 1 porsi menu
-      $takaran = (float) $recipeDetail->amount;
-
-      // true = bahan ini cukup; false = kurang, dan every() langsung berhenti
-      return $stok >= $takaran;
-    });
-
-    return $cukup ? 'Tersedia' : 'Habis';
+    return $recipe->availabilityStatus();
   }
 }

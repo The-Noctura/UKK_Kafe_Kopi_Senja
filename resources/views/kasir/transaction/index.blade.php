@@ -47,9 +47,11 @@
 
                         <td><span class="fw-semibold">{{ $transaction->customer_name }}</span></td>
 
+                        {{-- 3 desimal lalu nol di belakang dibuang, jadi total tampil persis seperti tersimpan --}}
                         <td class="text-end font-monospace">
-                            <span class="fw-bold">Rp {{ number_format($transaction->total, 0, ',', '.') }}</span>
-                        </td>
+                            <span class="fw-bold">Rp
+                                {{ rtrim(rtrim(number_format($transaction->total, 3, ',', '.'), '0'), ',') }}</span>
+                        </td>>
 
                         <td class="text-center"><span class="font-monospace">{{ $transaction->payment_method }}</span></td>
 
