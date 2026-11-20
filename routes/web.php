@@ -9,6 +9,7 @@ use App\Http\Controllers\StockController;
 use App\Http\Controllers\KasirMenuController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\CustomerPasswordController;
+use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login');
@@ -56,7 +57,7 @@ Route::middleware(['auth', 'role:manajer'])->prefix('manajer')->group(function (
   Route::get('/stok/{stockInLog}', [StockController::class, 'show'])->name('manajer.stock.show');
 
   // laporan
-  Route::get('/laporan', fn() => view('manajer.report'))->name('manajer.report');
+  Route::get('/laporan', [ReportController::class, 'index'])->name('manajer.report');
 });
 
 Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->group(function () {

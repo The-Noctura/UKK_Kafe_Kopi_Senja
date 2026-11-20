@@ -24,11 +24,12 @@ class TransactionController extends Controller
   // halaman daftar pesanan: menampilkan pesanan pada satu tanggal (nilai awal hari ini)
   public function index(Request $request)
   {
-    // tanggal dari URL (?tanggal=2026-11-19); kalau tidak ada, hasilnya string kosong
-    $tanggalDariUrl = $request->query('tanggal', '');
+    // tanggal dari URL (?tanggal=2026-11-19); null kalau tidak ada.
+    // URL seperti ?tanggal[]=x membuat nilainya array, bukan string, karena itu dicek is_string() dulu
+    $tanggalDariUrl = $request->query('tanggal');
 
-    // hanya format Y-m-d yang diterima, yaitu format kiriman input type="date"
-    $formatValid = Carbon::hasFormat($tanggalDariUrl, 'Y-m-d');
+    // hanya string berformat Y-m-d yang diterima, yaitu format kiriman input type="date"
+    $formatValid = is_string($tanggalDariUrl) && Carbon::hasFormat($tanggalDariUrl, 'Y-m-d');
 
     // tanggal valid dipakai apa adanya, selain itu jatuh ke hari ini
     $tanggalDipilih = $formatValid ? $tanggalDariUrl : today()->toDateString();
@@ -234,7 +235,7 @@ class TransactionController extends Controller
     $menuBolehDipesan = Menu::whereIn('id', $idMenuDipesan)
       ->where('status', 'Aktif')
       ->whereNotNull('recipe_id')
-      ->with('recipe.recipeDetails')
+      ->with('recipe.recipeDetails.ingredient')
       ->get()
       ->keyBy('id');
 
@@ -257,12 +258,27 @@ class TransactionController extends Controller
       $subtotalBaris = $harga * $jumlah;
       $subtotal += $subtotalBaris;
 
+      // HPP satu porsi menu ini = jumlah (takaran x harga per satuan dasar) semua bahan resepnya.
+      // dihitung sekarang, saat pesanan dibuat, supaya laporan tidak ikut berubah
+      // kalau harga bahan naik atau turun di kemudian hari
+      $hppPerPorsi = 0;
+
+
+      foreach ($menu->recipe->recipeDetails as $detailResep) {
+        // bahan di baris resep ini (sudah dimuat lewat with(), jadi tidak ada query baru)
+        $bahanDiResep = $detailResep->ingredient;
+
+        // takaran 1 porsi x harga per satuan dasar; (float) pada NULL menghasilkan 0
+        $hppPerPorsi += (float) $detailResep->amount * (float) $bahanDiResep->current_price;
+      }
+
       // nama dan harga disalin ke detail, supaya pesanan lama tidak berubah kalau menu diubah
       $barisDetail[] = [
         'menu_id' => $menu->id,
         'menu_name' => $menu->menu_name,
         'quantity' => $jumlah,
         'price' => $harga,
+        'hpp' => round($hppPerPorsi, 3),
         'subtotal' => $subtotalBaris,
       ];
 

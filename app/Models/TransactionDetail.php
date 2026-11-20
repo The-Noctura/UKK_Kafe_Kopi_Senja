@@ -14,7 +14,6 @@ class TransactionDetail extends Model
     'quantity',
     'price',
     'hpp',
-    'hpp_lengkap',
     'subtotal'
   ];
 
