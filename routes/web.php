@@ -8,6 +8,7 @@ use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\KasirMenuController;
 use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\CustomerPasswordController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login');
@@ -60,6 +61,7 @@ Route::middleware(['auth', 'role:manajer'])->prefix('manajer')->group(function (
 
 Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->group(function () {
   Route::get('/dashboard', fn() => view('kasir.dashboard'))->name('kasir.dashboard');
+
   // nama route tetap kasir.kasir_menu, jadi link di sidebar-kasir tidak perlu diubah
   Route::get('/kasir-menu', [KasirMenuController::class, 'index'])->name('kasir.kasir_menu');
 
@@ -71,4 +73,8 @@ Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->group(function () {
   Route::patch('/pesanan/{transaction}/status', [TransactionController::class, 'ubahStatus'])->name('kasir.transaction.status');
   Route::patch('/pesanan/{transaction}/batal', [TransactionController::class, 'batalkan'])->name('kasir.transaction.cancel');
   Route::post('/pesanan', [TransactionController::class, 'store'])->name('kasir.transaction.store');
+
+  // reset password pelanggan; throttle membatasi tebak-tebakan nomor dan percobaan reset berulang
+  Route::get('/reset-password', [CustomerPasswordController::class, 'index'])->middleware('throttle:20,1')->name('kasir.customer_password');
+  Route::patch('/reset-password', [CustomerPasswordController::class, 'update'])->middleware('throttle:6,1')->name('kasir.customer_password.update');
 });

@@ -13,4 +13,8 @@
     <a href="{{ route('kasir.kasir_menu') }}"
         class="nav-link rounded-3 {{ request()->routeIs('kasir.kasir_menu') ? 'bg-dark text-white' : 'text-dark' }}"><i
             class="bi bi-list-ul me-2"></i>Daftar Menu</a>
+    {{-- routeIs memakai tanda * supaya link tetap menyala di route .update --}}
+    <a href="{{ route('kasir.customer_password') }}"
+        class="nav-link rounded-3 {{ request()->routeIs('kasir.customer_password*') ? 'bg-dark text-white' : 'text-dark' }}"><i
+            class="bi bi-key me-2"></i>Reset Password</a>
 </nav>
