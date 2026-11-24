@@ -80,7 +80,7 @@
                 @foreach ($ingredientPaginate as $ingredient)
                     {{-- aturan untuk menentukan indikator warning pada baris bahan serta styling --}}
                     @php
-                        $menipis = $ingredient->stock < $ingredient->min_stock;
+                        $menipis = $ingredient->stock <= $ingredient->min_stock;
                     @endphp
 
                     {{-- jika menipis = tr maka tr punya class table-waring jika tidak maka kosong --}}
