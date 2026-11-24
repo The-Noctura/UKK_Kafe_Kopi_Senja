@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Models\Menu;
+use App\Models\RecipeDetail;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
