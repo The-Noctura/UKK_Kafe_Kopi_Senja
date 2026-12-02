@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Ingredient;
+use App\Models\Menu;
 use App\Models\StockInLog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -60,6 +61,11 @@ class StockController extends Controller
         // jadi aman walau stok berubah di waktu yang bersamaan
         Ingredient::whereKey($row['ingredient_id'])->increment('stock', $row['quantity']);
       }
+
+      // 4. stok sudah naik, jadi menu yang tadinya Habis mungkin kini Tersedia
+      // pluck: ambil hanya id bahan dari tiap baris form
+      $daftarIdBahan = collect($validated['ingredients'])->pluck('ingredient_id');
+      Menu::hitungUlangKetersediaan($daftarIdBahan);
     });
 
     return redirect()->route('manajer.stock')->with('success', 'Stok masuk berhasil dicatat');

@@ -210,7 +210,7 @@ class TransactionController extends Controller
       }
 
       // stok naik, jadi menu yang tadinya Habis bisa kembali Tersedia
-      $this->hitungUlangKetersediaan($daftarIdBahan);
+      Menu::hitungUlangKetersediaan($daftarIdBahan);
 
       $pesananTerkini->update(['status' => 'Dibatalkan']);
 
@@ -353,24 +353,7 @@ class TransactionController extends Controller
     }
 
     // stok sudah terpotong, jadi ketersediaan menu yang memakai bahan ini dihitung ulang
-    $this->hitungUlangKetersediaan($daftarBahan->pluck('id'));
-  }
-
-  // hitung ulang ketersediaan semua menu yang resepnya memakai salah satu bahan di $daftarIdBahan.
-  // dipanggil setiap kali stok berubah: saat pesanan dibuat (stok turun) dan saat dibatalkan (stok naik)
-  private function hitungUlangKetersediaan($daftarIdBahan): void
-  {
-    $daftarMenuTerdampak = Menu::whereNotNull('recipe_id')
-      ->whereHas('recipe.recipeDetails', function ($kueri) use ($daftarIdBahan) {
-        $kueri->whereIn('ingredient_id', $daftarIdBahan);
-      })
-      ->with('recipe.recipeDetails.ingredient')
-      ->get();
-
-    // aturan yang sama seperti saat menu disimpan, satu salinan di Recipe::availabilityStatus()
-    foreach ($daftarMenuTerdampak as $menuTerdampak) {
-      $menuTerdampak->update(['availability_status' => $menuTerdampak->recipe->availabilityStatus()]);
-    }
+    Menu::hitungUlangKetersediaan($daftarBahan->pluck('id'));
   }
 
   // angka takaran apa adanya: 3 desimal lalu nol di belakang dibuang (450.000 -> "450", 0.5 -> "0,5")
